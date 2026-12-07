@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, InstagramIcon } from './BrandIcons';
+import { Menu, X, Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { MagneticButton } from './MotionPrimitives';
 
 export default function Navbar({ onOpenContact }) {
   const [scrolled, setScrolled] = useState(false);
@@ -9,166 +9,122 @@ export default function Navbar({ onOpenContact }) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 30);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
+    { name: 'About', href: '#about' },
+    { name: 'Experience', href: '#experience' },
     { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skills' },
     { name: 'Education', href: '#education' },
-    { name: 'Beyond Code', href: '#beyond-code' },
+    { name: 'Achievements', href: '#achievements' },
+    { name: 'Beyond Code', href: '#personal' },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-black/90 backdrop-blur-xl border-b border-white/[0.08] py-3.5 shadow-2xl'
+          ? 'bg-[#0B3048]/92 backdrop-blur-xl border-b border-[#F2F0E9]/12 py-3.5 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)]'
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-[1440px] 2xl:max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="flex items-center justify-between">
-          
-          {/* Logo / Full Name (Jitendra Kumar Verma) */}
+      <div className="w-full px-[5%] lg:px-[6%] flex items-center justify-between">
+        {/* Brand Monogram */}
+        <a
+          href="#"
+          className="group flex items-center gap-3 text-[#F2F0E9] focus:outline-none"
+        >
+          <span className="w-9 h-9 rounded-lg bg-[#1C253D] border border-[#B9F12F]/45 flex items-center justify-center font-mono text-sm font-bold text-[#B9F12F] group-hover:border-[#B9F12F] group-hover:bg-[#B9F12F]/15 transition-colors">
+            JV
+          </span>
+          <div className="hidden sm:flex flex-col leading-tight">
+            <span className="text-sm font-semibold tracking-tight text-[#F2F0E9] group-hover:text-[#B9F12F] transition-colors">
+              {PERSONAL_INFO.name}
+            </span>
+            <span className="text-[11px] font-mono text-[#F2F0E9]/65">
+              Full-Stack Engineer
+            </span>
+          </div>
+        </a>
+
+        {/* Desktop Links */}
+        <nav className="hidden lg:flex items-center gap-1 bg-[#1C253D]/70 backdrop-blur-md px-2 py-1.5 rounded-full border border-[#F2F0E9]/12">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#F2F0E9]/70 hover:text-[#F2F0E9] hover:bg-[#0B3048]/60 transition-all duration-200"
+            >
+              {link.name}
+            </a>
+          ))}
+        </nav>
+
+        {/* Action CTA */}
+        <div className="hidden md:flex items-center gap-3">
           <a
-            href="#"
-            className="flex items-center gap-3 group focus:outline-none"
-            aria-label="Jitendra Kumar Verma Home"
+            href="/documents/Jitendra_Resume.pdf"
+            download="Jitendra_Kumar_Verma_Resume.pdf"
+            className="btn-obsidian-outline px-3.5 py-2 text-xs tracking-wide inline-flex items-center gap-1.5"
           >
-            <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/[0.12] flex items-center justify-center font-mono font-bold text-sm text-[#E5C378] group-hover:border-[#E5C378]/60 group-hover:scale-105 transition-all shadow-inner">
-              JV
-            </div>
-            <div className="flex flex-col text-left">
-              <span className="font-bold text-base tracking-tight text-white group-hover:text-[#E5C378] transition-colors">
-                Jitendra Kumar Verma
-              </span>
-              <span className="text-xs font-mono text-zinc-400 tracking-wider uppercase">
-                Software Engineer
-              </span>
-            </div>
+            <Download size={14} className="text-[#B9F12F]" />
+            <span>Resume PDF</span>
           </a>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1.5 bg-white/[0.04] backdrop-blur-md border border-white/[0.08] rounded-full px-5 py-2 shadow-xl">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium text-zinc-300 hover:text-white px-4 py-1.5 rounded-full hover:bg-white/[0.08] transition-all"
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
-
-          {/* Quick Actions with Authentic Brand Icons */}
-          <div className="hidden md:flex items-center gap-2.5">
-            <a
-              href={PERSONAL_INFO.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-xl text-zinc-300 hover:text-white hover:bg-white/[0.08] border border-transparent hover:border-white/[0.1] transition-all"
-              aria-label="GitHub Profile"
-            >
-              <GithubIcon className="w-[18px] h-[18px] text-white" />
-            </a>
-            <a
-              href={PERSONAL_INFO.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-xl text-zinc-300 hover:text-[#0A66C2] hover:bg-white/[0.08] border border-transparent hover:border-white/[0.1] transition-all"
-              aria-label="LinkedIn Profile"
-            >
-              <LinkedinIcon className="w-[18px] h-[18px] text-[#0A66C2]" />
-            </a>
-            <a
-              href={PERSONAL_INFO.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-xl text-zinc-300 hover:text-pink-400 hover:bg-white/[0.08] border border-transparent hover:border-white/[0.1] transition-all"
-              aria-label="Instagram Profile"
-            >
-              <InstagramIcon className="w-[18px] h-[18px]" />
-            </a>
-            <button
-              type="button"
-              onClick={onOpenContact}
-              className="btn-primary inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-medium px-4.5 py-2.5 ml-1"
-            >
-              Get in Touch
-            </button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-zinc-300 hover:text-white rounded-lg focus:outline-none"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+          <MagneticButton
+            onClick={onOpenContact}
+            className="btn-emerald px-4 py-2 text-xs tracking-wide cursor-pointer"
+          >
+            Get in Touch
+          </MagneticButton>
         </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="lg:hidden p-2 rounded-lg bg-[#1C253D] border border-[#F2F0E9]/15 text-[#F2F0E9] hover:border-[#B9F12F]"
+          aria-label="Toggle Menu"
+        >
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-black/98 backdrop-blur-2xl border-b border-white/[0.1] px-6 py-6 transition-all">
-          <div className="flex flex-col gap-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-base font-semibold text-white hover:text-[#E5C378] py-2 border-b border-white/[0.06]"
-              >
-                {link.name}
-              </a>
-            ))}
-            <div className="flex items-center justify-between pt-4">
-              <div className="flex items-center gap-4">
-                <a
-                  href={PERSONAL_INFO.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-zinc-300 hover:text-white"
-                >
-                  <GithubIcon className="w-5 h-5 text-white" />
-                </a>
-                <a
-                  href={PERSONAL_INFO.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-zinc-300 hover:text-white"
-                >
-                  <LinkedinIcon className="w-5 h-5 text-[#0A66C2]" />
-                </a>
-                <a
-                  href={PERSONAL_INFO.socials.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-zinc-300 hover:text-white"
-                >
-                  <InstagramIcon className="w-5 h-5" />
-                </a>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenContact();
-                }}
-                className="btn-primary text-xs px-4 py-2"
-              >
-                Get in Touch
-              </button>
-            </div>
+        <div className="lg:hidden bg-[#0B3048]/98 backdrop-blur-2xl border-b border-[#F2F0E9]/15 px-6 py-6 space-y-2">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-4 py-3 rounded-xl text-sm font-medium text-[#F2F0E9] hover:bg-[#1C253D] hover:text-[#B9F12F] transition-colors"
+            >
+              {link.name}
+            </a>
+          ))}
+          <div className="pt-3 flex flex-col gap-2.5">
+            <a
+              href="/documents/Jitendra_Resume.pdf"
+              download="Jitendra_Kumar_Verma_Resume.pdf"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full btn-obsidian-outline py-3 text-sm inline-flex items-center justify-center gap-2"
+            >
+              <Download size={16} className="text-[#B9F12F]" />
+              <span>Resume PDF</span>
+            </a>
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenContact();
+              }}
+              className="w-full btn-emerald py-3 text-sm cursor-pointer"
+            >
+              Get in Touch
+            </button>
           </div>
         </div>
       )}

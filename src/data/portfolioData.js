@@ -1,8 +1,8 @@
 export const PERSONAL_INFO = {
   name: "Jitendra Kumar Verma",
-  role: "Computer Science Student • Software & Full-Stack Builder",
+  role: "Full-Stack Developer | Software Engineer",
   headline: "Architecting deterministic developer tools, intelligent agent systems, and resilient full-stack platforms.",
-  bio: "Computer Science & Engineering student at Chandigarh University (2023–2026) with deep passion for software engineering, scalable backend systems, and full-stack development. Building deterministic developer tools, AST code engines, and responsive web platforms.",
+  bio: "Computer Science & Engineering graduate from Chandigarh University (2023–2026) with deep passion for software engineering, scalable backend systems, and full-stack development. Building deterministic developer tools, AST code engines, and responsive web platforms.",
   location: "Chandigarh, India",
   email: "jvjitendra.work@gmail.com",
   socials: {
@@ -11,7 +11,7 @@ export const PERSONAL_INFO = {
     instagram: "https://www.instagram.com/jv_jitendra/",
   },
   photos: {
-    hero: "/assets/curated/cu_formal_portrait.jpg",
+    hero: "/assets/dp_picture.jpeg",
     campusMilestone: "/assets/curated/cu_campus_milestone.jpg",
     campusSitting: "/assets/curated/hero_cu_sitting.jpg",
   }
@@ -104,22 +104,43 @@ export const DETAILED_PROJECTS = [
     stack: ["Power BI", "DAX", "Power Query", "Excel", "Data Modeling", "Exploratory Data Analysis"]
   },
   {
+    id: "ai-id-verification",
+    title: "AI-Driven ID Verification & Card Synthesis",
+    tagline: "Automated Identity Credential Synthesis & QR Checksum Verification",
+    badge: "5th Semester Security",
+    semester: "Semester 5",
+    timeline: "2024 • Security",
+    repoUrl: null,
+    liveUrl: null,
+    featuredImage: "/assets/projects/id_verification_cover.svg",
+    overview: "An automated identity management and credential synthesis engine built in Python. Generates standardized institutional identity cards with dynamic graphical layout rendering and embedded high-density QR verification codes containing tamper-resistant checksum metadata.",
+    problem: "Manual identity card generation is prone to visual inconsistencies, data entry errors, and lacks fast physical-to-digital authentication mechanisms for security checkpoints.",
+    architecture: "Pipeline: User profile ingestion & strict regex validation → Pillow (PIL) 300 DPI graphical rendering engine → dynamic QR code encoder with pipe-delimited payload → automated BMP serialization and verification parser.",
+    highlights: [
+      "300 DPI high-resolution automated ID card rasterization via Pillow",
+      "High-density dynamic QR code generation with multi-attribute payload",
+      "Strict validation schemas for dates, contact numbers, and postal codes",
+      "Zero-dependency offline operation ensuring identity privacy"
+    ],
+    stack: ["Python", "Pillow (PIL)", "QR Code", "Regex", "Data Validation", "CLI"]
+  },
+  {
     id: "user-management-api",
-    title: "Enterprise User Management REST API",
-    tagline: "High-Concurrence Scalable Backend Service with RBAC",
+    title: "Student Attendance & User Management REST API",
+    tagline: "High-Concurrence Scalable Backend Service with RBAC & Session Auditing",
     badge: "4th Semester Backend",
     semester: "Semester 4",
     timeline: "2024 • Backend",
     repoUrl: null,
     liveUrl: null,
     featuredImage: "/assets/projects/user_mgmt_api.jpg",
-    overview: "A robust backend service engineered for user authentication, hierarchical role-based access control (RBAC), and session auditing. Built with strict validation schemas and database transaction safety.",
-    problem: "Academic backend projects frequently neglect edge cases like concurrent profile updates, unvalidated request bodies, SQL injection vulnerabilities, and proper password salting.",
-    architecture: "Layered backend architecture: Controller Layer → Service Business Logic → DAO Data Access → Database Engine. Implements Argon2 / bcrypt hashing, rate limiting, and structured OpenAPI / Swagger documentation.",
+    overview: "A robust backend service engineered for user authentication, student attendance tracking, hierarchical role-based access control (RBAC), and session auditing. Built with strict validation schemas and database transaction safety.",
+    problem: "Academic management backends frequently suffer from concurrency race conditions during attendance bursts, unvalidated request bodies, SQL injection vulnerabilities, and proper password salting.",
+    architecture: "Layered backend architecture: Controller Layer → Service Business Logic → DAO Data Access → Database Engine. Implements Argon2 / bcrypt hashing, attendance lifecycle endpoints, and structured OpenAPI / Swagger documentation.",
     highlights: [
-      "Granular RBAC with role inheritance (Superadmin, Admin, Auditor, Standard User)",
+      "Granular RBAC with role inheritance (Superadmin, Faculty, Auditor, Student)",
+      "Automated attendance logging with timestamp and student verification",
       "Strict data validation and sanitization using declarative Pydantic schemas",
-      "Automated test suite covering unit endpoints and concurrency race conditions",
       "Comprehensive OpenAPI (Swagger) live interactive documentation"
     ],
     stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Pydantic", "Pytest", "Swagger UI"]
@@ -129,29 +150,44 @@ export const DETAILED_PROJECTS = [
 // High-impact technical competencies across SDE, Full-Stack & Systems
 export const SKILL_GROUPS = [
   {
-    category: "Languages & Core CS",
-    description: "Core algorithms, data structures, and production languages",
-    skills: ["Python", "TypeScript", "JavaScript", "SQL", "Java", "C++", "DSA", "OOP"]
+    category: "Programming Languages",
+    description: "Core algorithms, data structures, and production-grade languages",
+    skills: ["Python", "JavaScript", "TypeScript", "Java", "C++", "SQL"]
   },
   {
-    category: "Backend & Systems",
-    description: "High-throughput, secure RESTful APIs & database architectures",
-    skills: ["FastAPI", "Node.js", "Express", "REST APIs", "PostgreSQL", "SQLite", "SQLAlchemy", "JWT & Argon2", "RBAC"]
+    category: "Frontend Development",
+    description: "Responsive, accessible, stateful web applications & interactive UI",
+    skills: ["React", "Next.js", "Vite", "HTML5", "CSS3", "Tailwind CSS", "Responsive UI Development"]
   },
   {
-    category: "Frontend & Full-Stack UI",
-    description: "Responsive, accessible, stateful web applications & interfaces",
-    skills: ["React", "TypeScript", "Vite", "Tailwind CSS", "Web Audio API", "Optimistic UI", "Responsive Design"]
+    category: "Backend Development",
+    description: "Scalable server architectures, RESTful APIs, and data validation",
+    skills: ["FastAPI", "Flask", "Node.js", "Express.js", "REST APIs", "SQLAlchemy", "Pydantic"]
   },
   {
-    category: "Data Analytics & BI",
-    description: "Data modeling, business intelligence & interactive dashboards",
-    skills: ["Power BI", "DAX Measures", "Star Schema", "ETL Pipelines", "Power Query", "Excel", "Data Sanitation"]
+    category: "Databases",
+    description: "Relational data modeling, query optimization, and persistent storage",
+    skills: ["PostgreSQL", "MySQL", "SQLite"]
   },
   {
-    category: "DevOps & Verification",
-    description: "Testing integrity, sandboxed execution, and deployment",
-    skills: ["Git & GitHub", "Pytest", "Postman", "Linux CLI", "AST Analysis", "Docker Basics", "Vercel"]
+    category: "AI & Intelligent Applications",
+    description: "LLM integration, AST-based analysis, and prompt-driven workflows",
+    skills: ["Google Gemini API", "Groq API", "AST Parsing", "AI Integration", "Prompt Engineering"]
+  },
+  {
+    category: "Testing & Quality Assurance",
+    description: "Automated verification, unit/integration suites, and regression checks",
+    skills: ["Vitest", "Pytest", "JSDOM", "Node Testing", "Browser Testing", "Regression Testing"]
+  },
+  {
+    category: "Developer Tools & Deployment",
+    description: "Version control, containerization, API testing, and cloud delivery",
+    skills: ["Git", "GitHub", "Docker", "Postman", "Vercel"]
+  },
+  {
+    category: "Security & Performance",
+    description: "Hardened web policies, encryption, auth, and client-side compute",
+    skills: ["Content Security Policy", "CSP Nonces", "Strict-Dynamic", "JWT Authentication", "AES Encryption", "Fernet Encryption", "WebAssembly", "Web Workers"]
   }
 ];
 
@@ -181,9 +217,9 @@ export const EDUCATION_LIST = [
     period: "Completed in 2023",
     grade: "Score: 71.81%",
     leadershipRole: "Class Representative (CR) • All 3 Years",
-    highlights: "Served as the elected Class Representative (CR) across all 3 years for his section. Managed student-faculty coordination, departmental laboratory sessions, and major college events with high commendation from the Principal and Department HOD.",
+    highlights: "Served as the elected Class Representative (CR) across all 3 years for my section. Managed student-faculty coordination, departmental laboratory sessions, and major college events with high commendation from the Principal and Department HOD.",
     points: [
-      "Elected Class Representative (CR) across all 3 academic years (6 semesters) for his section, coordinating schedules, assignments, and faculty communication",
+      "Elected Class Representative (CR) across all 3 academic years (6 semesters) for my section, coordinating schedules, assignments, and faculty communication",
       "Ranked in Top 5 students across the entire engineering cohort (Score: 71.81%) with consistent academic standing",
       "Spearheaded organization of departmental cultural functions, technical events, and student symposiums with high commendation from the Principal and HOD",
       "Maintained 100% operational discipline, student advocacy, and flawless laboratory coordination"
@@ -279,16 +315,140 @@ export const TRAVEL_GALLERY_ALL = [
 
 // Interactive Bot Knowledge Base with verified cross-checking
 export const BOT_CROSS_CHECK = {
-  greetings: "Hi! I'm Jitendra's verified portfolio assistant. I can answer questions about his software engineering projects, tech stack, suitable job roles, academic standing, or direct contact info. What would you like to explore?",
+  greetings: "Hi! I'm my verified portfolio assistant. I can answer questions about my software engineering projects, tech stack, suitable job roles, academic standing, or direct contact info. What would you like to explore?",
   roles: "💻 **Technical Capabilities & Practical Focus**:\n• **Software Developer & Full-Stack Builder**: Practical experience building responsive web platforms with React, TypeScript, FastAPI, and Node.js.\n• **Backend & Systems Software**: Designing high-throughput REST APIs, relational database schemas, Argon2 security, and Pytest verification.\n• **Data Analytics & BI**: Business intelligence dashboards with Power BI, Star Schema, and DAX modeling.\n\n🌟 **Academic & Leadership Standing**: 3 live deployed platforms, elected Class Representative (CR) across both colleges, and top 10 examination rank in every semester.",
   devpilot: "🛠️ **DevPilot (8th Sem Final Year Capstone)**:\n• Deterministic AI developer workspace.\n• Uses local AST parsing and isolated Pytest verification gates.\n• Mandatory human-in-the-loop review before any patch is applied.\n• Zero code exfiltration with 100% local FastAPI backend execution.",
   vaani: "🌌 **Vaani AI Workspace (7th Sem)**:\n• Ambient celestial-themed AI workspace.\n• Real-time voice capture via Web Audio API.\n• Dynamic intent switching (Plan, Learn, Build, Research) with ultra-fast token streaming.",
   taskflow: "📋 **TaskFlow (6th Sem)**:\n• High-focus task and priority lifecycle platform.\n• Server-side hashed authentication (JWT) with optimistic UI updates for instant drag-and-drop feedback.",
   flipkart: "📊 **Flipkart Sales Intelligence (5th Sem)**:\n• Business intelligence dashboard modeling transactional retail data.\n• Power BI Star Schema, DAX metrics (YoY growth, margin variances, return frequencies).",
-  usermgmt: "🔐 **Enterprise User Management REST API (4th Sem)**:\n• High-concurrency backend built with FastAPI, PostgreSQL, and SQLAlchemy.\n• Hierarchical Role-Based Access Control (RBAC), Argon2 password hashing, and live Swagger documentation.",
+  idverification: "🪪 **AI-Driven ID Verification & Card Synthesis (5th Sem)**:\n• Automated identity credential synthesis built in Python.\n• Dynamic 300 DPI graphical ID card generation with Pillow (PIL).\n• High-density QR verification codes with multi-attribute checksum payloads.",
+  usermgmt: "🔐 **Student Attendance & User Management REST API (4th Sem)**:\n• High-concurrency backend built with FastAPI, PostgreSQL, and SQLAlchemy.\n• Hierarchical Role-Based Access Control (RBAC), student attendance tracking, Argon2 password hashing, and live Swagger documentation.",
   education: "🎓 **Academic & Leadership Background**:\n1. **Chandigarh University**: B.E. Computer Science (2023–2026, CGPA: 7.32/10). Admitted as LEET student, elected Class Representative (CR) for 4 consecutive semesters (3rd–6th), top 10 examination rank in every semester.\n2. **AIET Bhubaneswar**: Diploma in Engineering (Completed in 2023, Score: 71.81%). Elected Class Representative (CR) all 3 years, top 5 cohort rank.\n3. **Bharat Singh Public School**: CBSE Class 10 (CGPA: 8.2/10). Elected Gandhi House Captain & Head, top 5 rank Classes 6–10.",
   location: "📍 **Hometown & Current Base**:\n• **Hometown & Roots**: Ranchi, Jharkhand, India.\n• **Current Academic Base**: Chandigarh University, Punjab.\n• **Relocation & Availability**: Open to on-site, hybrid, and remote software engineering opportunities across India (Bengaluru, Hyderabad, Pune, Gurugram, Noida).",
   stack: "⚡ **Core Technical Stack**:\n• **Languages**: Python, TypeScript, JavaScript, SQL, Java, C++\n• **Backend**: FastAPI, Node.js, Express, REST APIs, PostgreSQL, SQLite, SQLAlchemy, JWT Auth\n• **Frontend**: React, Vite, Tailwind CSS, Web Audio API\n• **Data & BI**: Power BI, DAX, Star Schema, Power Query\n• **DevOps & Verification**: Git & GitHub, Pytest, Postman, Linux CLI",
   contact: "📬 **Contact Jitendra**:\n• **Email**: jvjitendra.work@gmail.com\n• **LinkedIn**: linkedin.com/in/jvjitendra\n• **GitHub**: github.com/jvjitendra\n• **Instagram**: @jv_jitendra",
-  default: "I can verify any detail on this page! You can ask about **Software Projects**, **DevPilot**, **Vaani**, **TaskFlow**, **Flipkart Analytics**, **Tech Stack**, **Education & Leadership**, **Hometown (Ranchi)**, or **Contact info**."
+  marvedge: "💼 **Marvedge — Full-Stack Developer Intern (November 2026 – Present)**:\n• **Individual & Shared Contributions**: Built and verified client-side media tools including MP4 to GIF, GIF Compressor (sample GIF reduced from ~450.4 KB to 61.2 KB, ~86% smaller), Favicon Generator, and Shared Video Core.\n• **Engineering & Security**: TypeScript typechecking, Vitest (JSDOM & Node suites), production build verification, per-request CSP nonce handling, strict-dynamic policy, and Git/PR collaboration.",
+  default: "I can verify any detail on this page! You can ask about **Marvedge Internship**, **Software Projects**, **DevPilot**, **Vaani**, **TaskFlow**, **Flipkart Analytics**, **ID Verification**, **Attendance API**, **Tech Stack**, **Education & Leadership**, **Hometown (Ranchi)**, or **Contact info**."
 };
+
+export const WORK_EXPERIENCE = [
+  {
+    id: "marvedge",
+    company: "Marvedge",
+    position: "Full-Stack Developer Intern",
+    startDate: "November 2026",
+    endDate: "Present",
+    location: "Remote / India",
+    summary:
+      "Engineering browser-first media processing utilities, shared video infrastructure, and security-hardened web workflows with a focus on client-side performance, deterministic validation, and strict Content Security Policy compliance.",
+    workAreas: [
+      {
+        id: "mp4-to-gif",
+        title: "MP4 to GIF",
+        ownership: "Individual Contribution",
+        description:
+          "Built the end-to-end video conversion workflow featuring trimming, output width/frame-rate/color-count controls, live preview, duration limits, worker-based encoding, and input/output validation.",
+        tags: ["Web Workers", "Video Trimming", "Canvas/GIF", "Validation"]
+      },
+      {
+        id: "gif-compressor",
+        title: "GIF Compressor",
+        ownership: "Individual Contribution",
+        description:
+          "Implemented GIF compression and file-size optimization workflows with output validation and responsive UX. In a verified sample test, reduced a sample GIF from ~450.4 KB to 61.2 KB (~86% smaller).",
+        tags: ["Compression", "Optimization", "Output Validation", "UX"]
+      },
+      {
+        id: "favicon-generator",
+        title: "Favicon Generator",
+        ownership: "Individual Contribution",
+        description:
+          "Developed image cropping, multi-resolution icon-size generation, favicon output handling, cross-size visual consistency checks, and streamlined user-facing controls.",
+        tags: ["Image Cropping", "Multi-Size Icons", "Cross-Size Consistency"]
+      },
+      {
+        id: "shared-video-core",
+        title: "Shared Video Core",
+        ownership: "Shared / Team Contribution",
+        description:
+          "Contributed to the reusable video-processing architecture, probe/processing utilities, cross-tool integration support, technical documentation, and unit/integration validation.",
+        tags: ["Shared Architecture", "Probe Utilities", "Documentation", "Testing"]
+      },
+      {
+        id: "qa-engineering",
+        title: "QA & Engineering",
+        ownership: "Shared / Team Contribution",
+        description:
+          "Executed TypeScript typechecks, Vitest (JSDOM & Node suites), production build verification, browser smoke testing, and systematic debugging across Marvedge project releases.",
+        tags: ["TypeScript", "Vitest", "JSDOM & Node", "Smoke Testing"]
+      },
+      {
+        id: "security-privacy",
+        title: "Security & Privacy",
+        ownership: "Shared / Team Contribution",
+        description:
+          "Implemented and verified per-request CSP nonce handling, strict-dynamic policy, security header validation, worker/media CSP rules, analytics privacy/consent, and browser CSP checks.",
+        tags: ["CSP Nonce", "strict-dynamic", "Security Headers", "Privacy"]
+      },
+      {
+        id: "collaboration-git",
+        title: "Collaboration & Git Workflow",
+        ownership: "Shared / Team Contribution",
+        description:
+          "Maintained clean repository hygiene through repo inspection, branch/commit verification, PR integration validation, merge conflict inspection, and team code reviews.",
+        tags: ["Git Workflow", "PR Validation", "Code Review"]
+      }
+    ]
+  }
+];
+
+export const MARVEDGE_CASE_STUDIES = [
+  {
+    id: "case-mp4-to-gif",
+    title: "MP4 to GIF Converter",
+    ownership: "Individual",
+    tagline: "Worker-based client-side video-to-GIF pipeline with live trim & encoding controls",
+    problem:
+      "Server-side video conversion introduces upload latency, privacy concerns, and bandwidth costs, while naive browser converters freeze the main UI thread.",
+    solution:
+      "Engineered a worker-based encoding workflow with interactive trimming, configurable output width, frame-rate, and color-count controls, live preview, duration limits, and strict input/output validation.",
+    impact: "Zero-upload, non-blocking client-side conversion with deterministic output bounds.",
+    stack: ["TypeScript", "Web Workers", "HTML5 Video", "Canvas API"]
+  },
+  {
+    id: "case-gif-compressor",
+    title: "GIF Compressor",
+    ownership: "Individual",
+    tagline: "Client-side GIF optimization with measurable size reduction & output validation",
+    problem:
+      "Unoptimized GIFs bloat web pages and fail platform upload limits, yet aggressive compression can corrupt frames or degrade legibility.",
+    solution:
+      "Built a structured GIF compression workflow with palette/frame optimization, output validation, and a clear before/after user-facing experience.",
+    impact: "Sample benchmark: reduced a ~450.4 KB sample GIF to 61.2 KB (~86% smaller) while preserving visual clarity.",
+    stack: ["TypeScript", "GIF Optimization", "Client-Side Processing", "UX"]
+  },
+  {
+    id: "case-favicon-generator",
+    title: "Favicon Generator",
+    ownership: "Individual",
+    tagline: "Precision image cropping and multi-size favicon synthesis",
+    problem:
+      "Generating consistent favicons across 16×16, 32×32, 180×180, and manifest sizes often results in blurry downscaling or misaligned crops.",
+    solution:
+      "Created an interactive cropping workflow with automated multi-size icon generation, favicon output handling, and cross-size consistency checks.",
+    impact: "Consistent, crisp icon bundles ready for modern browsers and PWAs.",
+    stack: ["TypeScript", "Canvas API", "Image Cropping", "PWA Assets"]
+  },
+  {
+    id: "case-shared-video-core",
+    title: "Shared Video Core",
+    ownership: "Shared / Team",
+    tagline: "Reusable video-processing architecture & probe utilities across media tools",
+    problem:
+      "Duplicating video probing, validation, and worker orchestration across multiple media tools creates maintenance drift and inconsistent error handling.",
+    solution:
+      "Co-developed a shared video-processing core with standardized probe/processing utilities, integration support, documentation, and Vitest validation.",
+    impact: "Unified media pipeline powering multiple tools with shared test coverage.",
+    stack: ["TypeScript", "Vitest", "Modular Architecture", "Documentation"]
+  }
+];

@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import About from './components/About';
+import WorkExperience from './components/WorkExperience';
 import FeaturedProjects from './components/FeaturedProjects';
 import TechnicalSkills from './components/TechnicalSkills';
 import Education from './components/Education';
+import Achievements from './components/Achievements';
 import PersonalEditorial from './components/PersonalEditorial';
 import Footer from './components/Footer';
 import AssistantBot from './components/AssistantBot';
@@ -13,35 +16,39 @@ export default function App() {
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans selection:bg-[#E5C378]/25 selection:text-[#E5C378]">
-      {/* Sleek Fixed Navbar */}
+    <div className="min-h-screen bg-[#0B3048] text-[#F2F0E9] font-sans selection:bg-[#B9F12F]/25 selection:text-[#B9F12F]">
       <Navbar onOpenContact={() => setIsContactOpen(true)} />
 
-      {/* Main Experience Stream */}
       <main>
-        {/* 1. Hero: Purani formal close portrait, frost white text, gold accents */}
+        {/* 1. Hero: Obsidian #101B35 split editorial */}
         <Hero onOpenContact={() => setIsContactOpen(true)} />
 
-        {/* 2. 5 High-Depth Flagship Projects: DevPilot, Vaani, TaskFlow, Flipkart, User Mgmt API */}
+        {/* 2. About: Warm Ivory #E9EDF5 editorial introduction */}
+        <About onOpenContact={() => setIsContactOpen(true)} />
+
+        {/* 3. Experience: Deep Slate #1A2B4C / Obsidian #101B35 Marvedge case-study */}
+        <WorkExperience />
+
+        {/* 4. Featured Projects: Alternating large showcases */}
         <FeaturedProjects />
 
-        {/* 3. Tech Stack: High-contrast 4-column cards with spring hover */}
+        {/* 5. Technical Skills: Warm Ivory #E9EDF5 capability matrix */}
         <TechnicalSkills />
 
-        {/* 4. Education & Campus: Both standing & sitting campus photos embedded */}
+        {/* 6. Education: Warm Ivory #E9EDF5 editorial academic layout */}
         <Education />
 
-        {/* 5. Beyond The Code: All 9 travel & bike photos (Mirror selfie first), strictly professional English */}
+        {/* 7. Achievements & Recognition */}
+        <Achievements />
+
+        {/* 8. Beyond The Code (Instagram): Untouched */}
         <PersonalEditorial />
       </main>
 
-      {/* 6. Clean Minimal Footer */}
       <Footer onOpenContact={() => setIsContactOpen(true)} />
 
-      {/* 7. Interactive Floating AI Assistant Bot with Fact Cross-Checking */}
       <AssistantBot />
 
-      {/* 8. Interactive Contact Modal with 1-Click Copy & Direct Social Links */}
       <ContactModal
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}

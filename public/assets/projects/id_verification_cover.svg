@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Illustrative project cover for AI-Driven ID Verification and Card Synthesis">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B3048" />
+      <stop offset="100%" stop-color="#1C253D" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1C253D" />
+      <stop offset="100%" stop-color="#0B3048" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bgGrad)" />
+  <g opacity="0.12" stroke="#F2F0E9" stroke-width="1">
+    <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800" />
+    <path d="M160 0 V500 M320 0 V500 M480 0 V500 M640 0 V500" />
+  </g>
+
+  <!-- Illustrative Cover Badge -->
+  <rect x="40" y="34" width="210" height="28" rx="14" fill="#B9F12F" fill-opacity="0.18" stroke="#B9F12F" stroke-opacity="0.5" />
+  <text x="145" y="52" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#F2F0E9" letter-spacing="1.5">ILLUSTRATIVE PROJECT COVER</text>
+
+  <!-- Main ID Card -->
+  <rect x="90" y="95" width="420" height="270" rx="18" fill="url(#cardGrad)" stroke="#B9F12F" stroke-opacity="0.45" stroke-width="1.5" />
+  <rect x="90" y="95" width="420" height="48" rx="18" fill="#B9F12F" fill-opacity="0.14" />
+  <text x="118" y="125" font-family="sans-serif" font-size="14" font-weight="bold" fill="#F2F0E9" letter-spacing="1">SYNTHETIC ID • VERIFIED</text>
+  <circle cx="476" cy="119" r="6" fill="#B9F12F" />
+
+  <!-- Avatar Placeholder -->
+  <rect x="118" y="166" width="96" height="118" rx="10" fill="#1C253D" stroke="#F2F0E9" stroke-opacity="0.25" />
+  <circle cx="166" cy="206" r="22" fill="#B9F12F" fill-opacity="0.35" />
+  <path d="M134 268 C134 244, 198 244, 198 268" fill="#B9F12F" fill-opacity="0.35" />
+
+  <!-- Text Lines -->
+  <rect x="236" y="172" width="180" height="12" rx="4" fill="#F2F0E9" fill-opacity="0.85" />
+  <rect x="236" y="198" width="140" height="9" rx="4" fill="#F2F0E9" fill-opacity="0.45" />
+  <rect x="236" y="228" width="210" height="9" rx="4" fill="#F2F0E9" fill-opacity="0.3" />
+  <rect x="236" y="248" width="160" height="9" rx="4" fill="#F2F0E9" fill-opacity="0.3" />
+  <rect x="236" y="274" width="110" height="22" rx="6" fill="#B9F12F" fill-opacity="0.22" stroke="#B9F12F" stroke-opacity="0.5" />
+  <text x="291" y="289" text-anchor="middle" font-family="monospace" font-size="10" fill="#F2F0E9">OCR + FACE MATCH</text>
+
+  <!-- QR Verification Panel -->
+  <rect x="545" y="130" width="175" height="215" rx="16" fill="#0B3048" stroke="#F2F0E9" stroke-opacity="0.25" stroke-width="1.5" />
+  <rect x="572" y="156" width="121" height="121" rx="8" fill="#F2F0E9" />
+  <!-- Stylized QR Blocks -->
+  <g fill="#0B3048">
+    <rect x="584" y="168" width="30" height="30" rx="3" />
+    <rect x="651" y="168" width="30" height="30" rx="3" />
+    <rect x="584" y="235" width="30" height="30" rx="3" />
+    <rect x="624" y="174" width="16" height="16" />
+    <rect x="624" y="204" width="16" height="16" />
+    <rect x="594" y="208" width="18" height="18" />
+    <rect x="646" y="210" width="22" height="22" />
+    <rect x="630" y="242" width="18" height="18" />
+    <rect x="658" y="246" width="16" height="16" />
+  </g>
+  <text x="632" y="304" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#B9F12F">QR VERIFICATION</text>
+  <text x="632" y="324" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#F2F0E9" fill-opacity="0.65">Python • OpenCV • FastAPI</text>
+
+  <!-- Bottom Caption -->
+  <text x="90" y="425" font-family="sans-serif" font-size="18" font-weight="bold" fill="#F2F0E9">AI-Driven ID Verification &amp; Card Synthesis</text>
+  <text x="90" y="450" font-family="monospace" font-size="12" fill="#F2F0E9" fill-opacity="0.65">Automated identity validation, synthetic card rendering, and QR verification pipeline</text>
+</svg>
