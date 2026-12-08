@@ -56,13 +56,32 @@ const MILESTONES = [
   },
 ];
 
+const SPARKLE_POSITIONS = [
+  { top: '8%', left: '50%', delay: '0ms' },
+  { top: '20%', left: '82%', delay: '60ms' },
+  { top: '50%', left: '92%', delay: '110ms' },
+  { top: '80%', left: '80%', delay: '150ms' },
+  { top: '92%', left: '50%', delay: '90ms' },
+  { top: '78%', left: '18%', delay: '130ms' },
+  { top: '48%', left: '8%', delay: '40ms' },
+  { top: '20%', left: '18%', delay: '170ms' },
+];
+
 export default function Journey() {
-  const [activeIdx, setActiveIdx] = useState(2);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [celebrationKey, setCelebrationKey] = useState(0);
   const current = MILESTONES[activeIdx];
+  const milestoneNumber = String(activeIdx + 1).padStart(2, '0');
   const progress = (activeIdx + 1) / MILESTONES.length;
   const radius = 112;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - progress * 0.75);
+
+  const handleSelectMilestone = (idx) => {
+    if (idx === activeIdx) return;
+    setActiveIdx(idx);
+    setCelebrationKey((k) => k + 1);
+  };
 
   return (
     <section
@@ -80,7 +99,30 @@ export default function Journey() {
           {/* Left: Circular Timeline Dial */}
           <div className="lg:col-span-5 flex flex-col items-center">
             <div className="relative w-72 h-72 flex items-center justify-center">
-              <svg viewBox="0 0 260 260" className="w-full h-full -rotate-90">
+              {/* Subtle Celebration Effect on Milestone Change */}
+              {celebrationKey > 0 && (
+                <div
+                  key={celebrationKey}
+                  className="absolute inset-0 pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <div className="journey-radial-glow absolute inset-4 rounded-full" />
+                  <div className="journey-pulse-ring absolute inset-3 rounded-full border border-white/70" />
+                  {SPARKLE_POSITIONS.map((pos, i) => (
+                    <span
+                      key={i}
+                      className="journey-sparkle absolute w-1.5 h-1.5 rounded-full bg-white"
+                      style={{
+                        top: pos.top,
+                        left: pos.left,
+                        animationDelay: pos.delay,
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
+
+              <svg viewBox="0 0 260 260" className="w-full h-full -rotate-90 relative z-10">
                 {/* Track */}
                 <circle
                   cx="130"
@@ -117,13 +159,13 @@ export default function Journey() {
                 />
               </svg>
 
-              {/* Center Year */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+              {/* Center Milestone Number */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none z-10">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0A0B0F]/70">
-                  Milestone
+                  MILESTONE
                 </span>
-                <span className="font-serif text-4xl text-[#0A0B0F] mt-1">
-                  {current.year}
+                <span className="font-serif text-4xl text-[#080A0E] mt-1">
+                  {milestoneNumber}
                 </span>
               </div>
             </div>
@@ -134,7 +176,7 @@ export default function Journey() {
                 <button
                   key={item.year}
                   type="button"
-                  onClick={() => setActiveIdx(idx)}
+                  onClick={() => handleSelectMilestone(idx)}
                   className={`px-3.5 py-1.5 rounded-full font-mono text-xs transition-all ${
                     idx === activeIdx
                       ? 'bg-[#0A0B0F] text-[#FFFFFF]'
@@ -158,7 +200,7 @@ export default function Journey() {
             </div>
 
             <div>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0A0B0F] leading-tight">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#080A0E] leading-tight">
                 {current.degree}
               </h2>
               <p className="font-mono text-sm text-[#0A0B0F]/85 mt-1.5">

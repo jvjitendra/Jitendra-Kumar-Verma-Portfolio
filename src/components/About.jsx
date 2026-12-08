@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import TechLogo from './TechIcons';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,6 +19,26 @@ const ABOUT_FACTS = [
   { label: 'CGPA', value: '7.32 / 10' },
   { label: 'Interned at', value: 'Marvedge' },
   { label: 'Focus', value: 'Full-Stack & Browser Media' },
+];
+
+const CORE_STACK = [
+  'Python',
+  'TypeScript',
+  'React',
+  'FastAPI',
+  'Node.js',
+  'PostgreSQL',
+  'Tailwind CSS',
+  'Vitest',
+  'Pytest',
+  'Docker',
+];
+
+const FEATURED_LINKS = [
+  { label: 'DevPilot', href: '#projects' },
+  { label: 'TaskFlow', href: '#projects' },
+  { label: 'Vaani AI Workspace', href: '#projects' },
+  { label: 'AI-Driven ID Verification', href: '#projects' },
 ];
 
 export default function About() {
@@ -224,6 +245,120 @@ export default function About() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* 5 Editorial Information Cards + Core Stack Strip */}
+        <div className="max-w-7xl mx-auto px-6 md:px-10 mt-16 space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
+            {/* 01 — WHO I AM */}
+            <div className="md:col-span-2 bg-white border border-[#07080C]/10 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#525660]">
+                  01 — WHO I AM
+                </div>
+                <h3 className="font-serif text-xl text-[#080A0E] leading-snug">
+                  B.E. CSE Graduate &amp; Builder
+                </h3>
+                <p className="text-sm leading-relaxed text-[#525660]">
+                  Computer Science &amp; Engineering graduate from Chandigarh University (2023–2026)
+                  with 4 semesters of Class Representative leadership and a focus on clean,
+                  dependable software.
+                </p>
+              </div>
+            </div>
+
+            {/* 02 — WHAT I WORK ON */}
+            <div className="md:col-span-2 bg-white border border-[#07080C]/10 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#525660]">
+                  02 — WHAT I WORK ON
+                </div>
+                <h3 className="font-serif text-xl text-[#080A0E] leading-snug">
+                  Full-Stack &amp; Browser Media
+                </h3>
+                <p className="text-sm leading-relaxed text-[#525660]">
+                  Building client-side WebAssembly media pipelines, responsive React/Next.js
+                  interfaces, and type-safe backend APIs as a Full-Stack Developer Intern at
+                  Marvedge.
+                </p>
+              </div>
+            </div>
+
+            {/* 03 — WHAT I BUILD */}
+            <div className="md:col-span-2 bg-white border border-[#07080C]/10 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#525660]">
+                  03 — WHAT I BUILD
+                </div>
+                <h3 className="font-serif text-xl text-[#080A0E] leading-snug">
+                  Deterministic Systems
+                </h3>
+                <p className="text-sm leading-relaxed text-[#525660]">
+                  AST-driven developer tooling, multi-tenant task engines, voice AI workspaces, and
+                  computer-vision verification pipelines.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-[#07080C]/10">
+                {FEATURED_LINKS.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#F4F4F2] text-[#080A0E] hover:bg-[#84AFE5]/25 transition-colors"
+                  >
+                    {item.label} →
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* 04 — HOW I APPROACH ENGINEERING */}
+            <div className="md:col-span-3 bg-white border border-[#07080C]/10 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#525660]">
+                  04 — HOW I APPROACH ENGINEERING
+                </div>
+                <h3 className="font-serif text-xl text-[#080A0E] leading-snug">
+                  Verify, Don&apos;t Guess
+                </h3>
+                <p className="text-sm leading-relaxed text-[#525660]">
+                  Every system is backed by automated test suites, strict TypeScript/Python typing,
+                  measurable performance budgets, and reproducible builds before it ships.
+                </p>
+              </div>
+            </div>
+
+            {/* 05 — WHAT I AM WORKING TOWARDS */}
+            <div className="md:col-span-3 bg-white border border-[#07080C]/10 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#525660]">
+                  05 — WHAT I AM WORKING TOWARDS
+                </div>
+                <h3 className="font-serif text-xl text-[#080A0E] leading-snug">
+                  High-Reliability Product Engineering
+                </h3>
+                <p className="text-sm leading-relaxed text-[#525660]">
+                  Joining a product-minded engineering team to ship resilient full-stack platforms,
+                  developer tools, and low-latency web applications at scale.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Compact Core Stack Strip */}
+          <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-2.5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#84AFE5] mr-2">
+              Core Stack
+            </span>
+            {CORE_STACK.map((tech) => (
+              <span
+                key={tech}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#11141B] border border-white/10 text-xs font-mono text-[#F4F4F2]"
+              >
+                <TechLogo name={tech} className="w-3.5 h-3.5 shrink-0" />
+                <span>{tech}</span>
+              </span>
+            ))}
           </div>
         </div>
       </section>
