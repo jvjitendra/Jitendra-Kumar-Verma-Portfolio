@@ -1,33 +1,58 @@
 import { useState } from 'react';
+import { EDUCATION_LIST } from '../data/portfolioData';
+
+const [cu, diploma, school] = EDUCATION_LIST;
 
 const MILESTONES = [
   {
     year: '2020',
-    title: 'Class X — Bharat Singh Public School',
-    subtitle: 'Foundation • 8.2 / 10 CGPA',
-    detail:
-      'Completed secondary education with strong analytical fundamentals in mathematics and computing.',
+    degree: school.degree,
+    school: school.school,
+    location: school.location,
+    period: school.period,
+    grade: school.grade,
+    leadershipRole: school.leadershipRole,
+    highlights: school.highlights,
+    points: school.points,
   },
   {
     year: '2023',
-    title: 'Diploma in CSE — AIET',
-    subtitle: '71.81% • Core Engineering',
-    detail:
-      'Built foundational systems knowledge across data structures, relational databases, and web engineering.',
+    degree: diploma.degree,
+    school: diploma.school,
+    location: diploma.location,
+    period: diploma.period,
+    grade: diploma.grade,
+    leadershipRole: diploma.leadershipRole,
+    highlights: diploma.highlights,
+    points: diploma.points,
   },
   {
     year: '2026',
-    title: 'B.E. CSE — Chandigarh University',
-    subtitle: '7.32 / 10 CGPA • 4 Semesters CR',
-    detail:
-      'Graduated in Computer Science & Engineering (2023–2026), served 4 semesters as Class Representative, and led flagship full-stack capstones.',
+    degree: cu.degree,
+    school: cu.school,
+    location: cu.location,
+    period: cu.period,
+    grade: cu.grade,
+    leadershipRole: cu.leadershipRole,
+    highlights: cu.highlights,
+    points: cu.points,
   },
   {
     year: '2026+',
-    title: 'Marvedge — Full-Stack Developer Intern',
-    subtitle: 'Nov 2026 – Present • Browser Media',
-    detail:
-      'Shipping client-side WebAssembly media tools, React/Next.js interfaces, and high-throughput web utilities.',
+    degree: 'Full-Stack Developer Intern',
+    school: 'Marvedge',
+    location: 'Remote / India',
+    period: 'Nov 2026 – Present',
+    grade: 'Browser Media & WebAssembly',
+    leadershipRole: 'Core Engineering Intern',
+    highlights:
+      'Shipping client-side WebAssembly media tools, React/Next.js interfaces, and high-throughput web utilities for browser-native video and audio processing.',
+    points: [
+      'Engineered client-side WebAssembly media pipelines for zero-server-latency browser processing',
+      'Built responsive React and Next.js interfaces with strict performance budgets',
+      'Optimized high-throughput web utilities and worker-thread execution',
+      'Collaborated across product and engineering to ship production media features',
+    ],
   },
 ];
 
@@ -35,7 +60,6 @@ export default function Journey() {
   const [activeIdx, setActiveIdx] = useState(2);
   const current = MILESTONES[activeIdx];
   const progress = (activeIdx + 1) / MILESTONES.length;
-  const handAngle = -90 + progress * 270;
   const radius = 112;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - progress * 0.75);
@@ -79,15 +103,19 @@ export default function Journey() {
                   strokeDashoffset={dashOffset}
                   className="transition-all duration-500 ease-out"
                 />
+                {/* Outer Ring Dial Hand (r=86 to r=102, clear of center text) */}
+                <line
+                  x1={130 + 86}
+                  y1={130}
+                  x2={130 + 102}
+                  y2={130}
+                  stroke="#0A0B0F"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  transform={`rotate(${progress * 270} 130 130)`}
+                  className="transition-transform duration-500 ease-out"
+                />
               </svg>
-
-              {/* Rotating Black Hand */}
-              <div
-                className="absolute inset-0 flex items-center justify-center pointer-events-none transition-transform duration-500 ease-out"
-                style={{ transform: `rotate(${handAngle}deg)` }}
-              >
-                <div className="w-24 h-0.5 bg-[#0A0B0F] origin-left translate-x-12 rounded-full" />
-              </div>
 
               {/* Center Year */}
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
@@ -120,16 +148,46 @@ export default function Journey() {
           </div>
 
           {/* Right: Milestone Crossfade */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#0A0B0F]/75">
-              {current.subtitle}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#0A0B0F]/80">
+              <span>{current.period}</span>
+              <span>•</span>
+              <span>{current.location}</span>
+              <span>•</span>
+              <span className="font-semibold text-[#0A0B0F]">{current.grade}</span>
             </div>
-            <h2 className="font-serif text-4xl sm:text-5xl text-[#0A0B0F] leading-tight">
-              {current.title}
-            </h2>
-            <p className="text-base sm:text-lg leading-relaxed text-[#0A0B0F]/85 max-w-2xl">
-              {current.detail}
+
+            <div>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0A0B0F] leading-tight">
+                {current.degree}
+              </h2>
+              <p className="font-mono text-sm text-[#0A0B0F]/85 mt-1.5">
+                {current.school}
+              </p>
+            </div>
+
+            {current.leadershipRole && (
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0A0B0F] text-[#FFFFFF] font-mono text-xs tracking-wide">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#84AFE5]" />
+                <span>{current.leadershipRole}</span>
+              </div>
+            )}
+
+            <p className="text-base leading-relaxed text-[#0A0B0F]/90 max-w-2xl">
+              {current.highlights}
             </p>
+
+            <ul className="space-y-2.5 pt-1 max-w-2xl">
+              {current.points.map((point, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 text-sm leading-relaxed text-[#0A0B0F]/85"
+                >
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#0A0B0F] shrink-0" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
