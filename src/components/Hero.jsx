@@ -9,7 +9,6 @@ const CYLINDER_SCREENS = [
   '/assets/projects/id_verification_cover.svg',
   '/assets/projects/user_mgmt_api.jpg',
   '/assets/marvedge/marvedge-tools.png',
-  '/assets/curated/cu_campus_milestone.jpg',
 ];
 
 export default function Hero() {

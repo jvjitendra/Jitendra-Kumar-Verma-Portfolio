@@ -348,7 +348,8 @@ export function AnimatedCounter({
 }) {
   const reduced = useReducedMotion();
   const ref = useRef(null);
-  const [displayValue, setDisplayValue] = useState(() => (reduced ? value : 0));
+  const startValue = value === 0 ? 0 : decimals > 0 ? 0.1 : 1;
+  const [displayValue, setDisplayValue] = useState(() => (reduced ? value : startValue));
 
   useEffect(() => {
     if (reduced) {
@@ -369,7 +370,7 @@ export function AnimatedCounter({
         const elapsed = now - startTime;
         const progress = Math.min(elapsed / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        setDisplayValue(value * eased);
+        setDisplayValue(startValue + (value - startValue) * eased);
 
         if (progress < 1) {
           frameId = requestAnimationFrame(tick);
@@ -391,7 +392,7 @@ export function AnimatedCounter({
             cancelAnimationFrame(frameId);
             frameId = null;
           }
-          setDisplayValue(0);
+          setDisplayValue(startValue);
         }
       },
       { threshold: 0.15 }

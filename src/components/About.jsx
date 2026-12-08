@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { TechLogo } from './TechIcons';
+import { AnimatedCounter } from './MotionPrimitives';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -158,7 +159,7 @@ export default function About() {
                     }}
                     className="font-serif text-4xl sm:text-5xl text-[#FFFFFF] tracking-tight"
                   >
-                    {item.decimals > 0 ? item.value.toFixed(item.decimals) : item.value}
+                    <AnimatedCounter value={item.value} decimals={item.decimals} />
                   </div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#84AFE5]">
                     {item.label}

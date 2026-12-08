@@ -1,31 +1,12 @@
-const ACHIEVEMENTS = [
-  { metric: '7.32 / 10', label: 'B.E. CSE (LEET) • Chandigarh University • 4 Semesters CR • Top 10 • Zero Backlogs' },
-  { metric: '71.81%', label: 'Diploma in CSE • AIET • 6 Semesters CR • Top 5' },
-  { metric: '8.2 / 10', label: 'Class X • Bharat Singh Public School • Gandhi House Captain & Head • Top 5' },
-  { metric: 'Top 10', label: 'Hackathon & Technical Showcase Finalist' },
-  { metric: '10 Semesters CR', label: 'Class Representative Leadership (4 Sem B.E. + 6 Sem Diploma)' },
-  { metric: '0 Backlogs', label: 'Consistent Academic Standing' },
-];
+import { AnimatedCounter } from './MotionPrimitives';
 
-const ACADEMIC_CARDS = [
-  {
-    institution: 'Chandigarh University',
-    degree: 'B.E. Computer Science & Engineering (LEET)',
-    score: '7.32 / 10 CGPA',
-    highlights: ['4 Semesters Class Representative', 'Top 10 Academic Standing', 'Zero Backlogs'],
-  },
-  {
-    institution: 'AIET',
-    degree: 'Diploma in Computer Science & Engineering',
-    score: '71.81%',
-    highlights: ['6 Semesters Class Representative', 'Top 5 Merit Rank', 'Strong Core CS Foundation'],
-  },
-  {
-    institution: 'Bharat Singh Public School',
-    degree: 'Class X (Secondary)',
-    score: '8.2 / 10 CGPA',
-    highlights: ['Gandhi House Captain & Head', 'Top 5 Class Rank', 'Leadership & Discipline'],
-  },
+const ACHIEVEMENTS = [
+  { value: 7.32, decimals: 2, suffix: ' / 10', metric: '7.32 / 10', label: 'B.E. CSE (LEET) • Chandigarh University • 4 Semesters CR • Top 10 • Zero Backlogs' },
+  { value: 71.81, decimals: 2, suffix: '%', metric: '71.81%', label: 'Diploma in CSE • AIET • 6 Semesters CR • Top 5' },
+  { value: 8.2, decimals: 1, suffix: ' / 10', metric: '8.2 / 10', label: 'Class X • Bharat Singh Public School • Gandhi House Captain & Head • Top 5' },
+  { value: 10, decimals: 0, prefix: 'Top ', metric: 'Top 10', label: 'Hackathon & Technical Showcase Finalist' },
+  { value: 10, decimals: 0, suffix: ' Semesters CR', metric: '10 Semesters CR', label: 'Class Representative Leadership (4 Sem B.E. + 6 Sem Diploma)' },
+  { value: 0, decimals: 0, suffix: ' Backlogs', metric: '0 Backlogs', label: 'Consistent Academic Standing' },
 ];
 
 const CERTIFICATIONS = [
@@ -93,7 +74,12 @@ export default function Recognition() {
                 className="p-6 rounded-2xl border border-white/10 bg-[#11141B] space-y-2"
               >
                 <div className="font-serif text-3xl sm:text-4xl text-[#84AFE5]">
-                  {item.metric}
+                  <AnimatedCounter
+                    value={item.value}
+                    decimals={item.decimals}
+                    prefix={item.prefix || ''}
+                    suffix={item.suffix || ''}
+                  />
                 </div>
                 <div className="text-xs sm:text-sm text-[#9A9CA3] leading-relaxed">
                   {item.label}
@@ -128,39 +114,6 @@ export default function Recognition() {
                 <span className="font-mono text-xs text-[#84AFE5] shrink-0 pt-1">
                   {cert.year}
                 </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 3 Detailed Academic Achievement Cards */}
-        <div className="pt-4">
-          <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#84AFE5] mb-6">
-            Academic Milestones
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {ACADEMIC_CARDS.map((card) => (
-              <div
-                key={card.institution}
-                className="p-6 rounded-2xl border border-white/10 bg-[#11141B] flex flex-col justify-between space-y-4 hover:border-[#84AFE5]/40 transition-colors"
-              >
-                <div className="space-y-1.5">
-                  <div className="font-mono text-xs uppercase tracking-[0.16em] text-[#84AFE5]">
-                    {card.score}
-                  </div>
-                  <h4 className="font-serif text-2xl text-[#FFFFFF]">
-                    {card.institution}
-                  </h4>
-                  <p className="text-sm text-[#9A9CA3]">{card.degree}</p>
-                </div>
-                <ul className="space-y-1.5 pt-3 border-t border-white/10 text-xs text-[#F4F4F2]/85">
-                  {card.highlights.map((hl) => (
-                    <li key={hl} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#84AFE5] shrink-0" />
-                      <span>{hl}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             ))}
           </div>

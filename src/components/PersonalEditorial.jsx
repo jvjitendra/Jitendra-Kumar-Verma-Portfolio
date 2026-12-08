@@ -68,7 +68,7 @@ export default function PersonalEditorial() {
               <img
                 src={activeItem.src}
                 alt={activeItem.title}
-                className="w-full h-full object-cover transition-all duration-500"
+                className="w-full h-full object-cover object-top transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#07080C]/80 via-transparent to-transparent pointer-events-none" />
 
@@ -155,7 +155,7 @@ export default function PersonalEditorial() {
                 <img
                   src={item.src}
                   alt={item.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                   loading="lazy"
                 />
                 <span className="absolute bottom-1 right-1.5 px-1.5 py-0.5 rounded bg-[#07080C]/80 font-mono text-[10px] text-white">
