@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { TechLogo } from './TechIcons';
-import { AnimatedCounter } from './MotionPrimitives';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,19 +18,6 @@ const ABOUT_FACTS = [
   { label: 'CGPA', value: '7.32 / 10' },
   { label: 'Interned at', value: 'Marvedge' },
   { label: 'Focus', value: 'Full-Stack & Browser Media' },
-];
-
-const CORE_STACK = [
-  'Python',
-  'TypeScript',
-  'React',
-  'FastAPI',
-  'Node.js',
-  'PostgreSQL',
-  'Tailwind CSS',
-  'Vitest',
-  'Pytest',
-  'Docker',
 ];
 
 export default function About() {
@@ -159,7 +144,7 @@ export default function About() {
                     }}
                     className="font-serif text-4xl sm:text-5xl text-[#FFFFFF] tracking-tight"
                   >
-                    <AnimatedCounter value={item.value} decimals={item.decimals} />
+                    {item.decimals > 0 ? item.value.toFixed(item.decimals) : item.value}
                   </div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#84AFE5]">
                     {item.label}
@@ -171,118 +156,6 @@ export default function About() {
             <div className="mt-10 pt-6 border-t border-white/10 flex items-center justify-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#9A9CA3]">
               <span>Scroll to open the door</span>
               <span aria-hidden="true">↓</span>
-            </div>
-          </div>
-        </div>
-
-        {/* 5-Tile Editorial Grid + Core Stack Strip (SL.DEVSPACE light aesthetic) */}
-        <div className="max-w-7xl mx-auto px-6 md:px-10 mt-16">
-          <div className="rounded-3xl bg-[#F4F4F2] text-[#07080C] p-6 sm:p-10 border border-[#07080C]/10 space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {/* 1. WHO I AM */}
-              <div className="bg-white border border-[#07080C]/10 rounded-2xl p-6 space-y-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#3B6EA5]">
-                  01 — Who I Am
-                </p>
-                <h3 className="font-serif text-2xl text-[#07080C]">
-                  B.E. CSE Graduate &amp; Builder
-                </h3>
-                <p className="text-sm leading-relaxed text-[#07080C]/75">
-                  Chandigarh University CSE (LEET, 2023–2026) graduate with a 7.32/10 CGPA,
-                  4-semester Class Representative, and zero backlogs. Previously completed a
-                  Diploma in AIET (71.81%, 6-semester CR).
-                </p>
-              </div>
-
-              {/* 2. WHAT I WORK ON */}
-              <div className="bg-white border border-[#07080C]/10 rounded-2xl p-6 space-y-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#3B6EA5]">
-                  02 — What I Work On
-                </p>
-                <h3 className="font-serif text-2xl text-[#07080C]">
-                  Full-Stack &amp; Browser Media
-                </h3>
-                <p className="text-sm leading-relaxed text-[#07080C]/75">
-                  Full-Stack Developer Intern at Marvedge (Nov 2026 – Present), shipping
-                  client-side MP4-to-GIF, GIF Compressor, and Favicon Generator tools alongside
-                  shared video core, Vitest QA, and CSP security.
-                </p>
-              </div>
-
-              {/* 3. WHAT I BUILD */}
-              <div className="bg-white border border-[#07080C]/10 rounded-2xl p-6 space-y-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#3B6EA5]">
-                  03 — What I Build
-                </p>
-                <h3 className="font-serif text-2xl text-[#07080C]">
-                  Deterministic Systems
-                </h3>
-                <p className="text-sm leading-relaxed text-[#07080C]/75">
-                  From AST-driven code tools to real-time AI workspaces:
-                </p>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {[
-                    'DevPilot',
-                    'TaskFlow',
-                    'Vaani AI Workspace',
-                    'AI-Driven ID Verification',
-                  ].map((name) => (
-                    <a
-                      key={name}
-                      href="#projects"
-                      className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#84AFE5]/20 text-[#07080C] hover:bg-[#84AFE5]/40 transition-colors"
-                    >
-                      {name}
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {/* 4. HOW I APPROACH ENGINEERING */}
-              <div className="bg-white border border-[#07080C]/10 rounded-2xl p-6 space-y-3 md:col-span-1 lg:col-span-1">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#3B6EA5]">
-                  04 — How I Approach Engineering
-                </p>
-                <h3 className="font-serif text-2xl text-[#07080C]">
-                  Verify, Don&apos;t Guess
-                </h3>
-                <p className="text-sm leading-relaxed text-[#07080C]/75">
-                  Offload heavy media work to Web Workers, enforce strict CSP nonces and
-                  typed boundaries, and back every feature with Pytest, Vitest, and browser
-                  smoke tests.
-                </p>
-              </div>
-
-              {/* 5. WHAT I AM WORKING TOWARDS */}
-              <div className="bg-white border border-[#07080C]/10 rounded-2xl p-6 space-y-3 md:col-span-1 lg:col-span-2">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#3B6EA5]">
-                  05 — What I Am Working Towards
-                </p>
-                <h3 className="font-serif text-2xl text-[#07080C]">
-                  High-Reliability Product Engineering
-                </h3>
-                <p className="text-sm leading-relaxed text-[#07080C]/75">
-                  Joining a product engineering team where I can own end-to-end full-stack
-                  architecture—combining clean React/TypeScript interfaces, resilient FastAPI
-                  and Node.js backends, and privacy-first browser-native capabilities.
-                </p>
-              </div>
-            </div>
-
-            {/* Compact Core Stack Strip */}
-            <div className="bg-white border border-[#07080C]/10 rounded-2xl px-5 py-4 flex flex-wrap items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#07080C]/60 mr-2">
-                Core Stack
-              </span>
-              {CORE_STACK.map((tech) => (
-                <span
-                  key={tech}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F2] border border-[#07080C]/10 text-xs font-medium text-[#07080C]"
-                >
-                  <TechLogo name={tech} className="w-3.5 h-3.5" />
-                  <span>{tech}</span>
-                </span>
-              ))}
             </div>
           </div>
         </div>
@@ -349,118 +222,6 @@ export default function About() {
                     {fact.value}
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 5-Tile Editorial Grid + Core Stack Strip (SL.DEVSPACE light aesthetic) */}
-        <div className="max-w-7xl mx-auto px-6 md:px-10 mt-16">
-          <div className="rounded-3xl bg-[#F4F4F2] text-[#07080C] p-6 sm:p-10 border border-[#07080C]/10 space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {/* 1. WHO I AM */}
-              <div className="bg-white border border-[#07080C]/10 rounded-2xl p-6 space-y-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#3B6EA5]">
-                  01 — Who I Am
-                </p>
-                <h3 className="font-serif text-2xl text-[#07080C]">
-                  B.E. CSE Graduate &amp; Builder
-                </h3>
-                <p className="text-sm leading-relaxed text-[#07080C]/75">
-                  Chandigarh University CSE (LEET, 2023–2026) graduate with a 7.32/10 CGPA,
-                  4-semester Class Representative, and zero backlogs. Previously completed a
-                  Diploma in AIET (71.81%, 6-semester CR).
-                </p>
-              </div>
-
-              {/* 2. WHAT I WORK ON */}
-              <div className="bg-white border border-[#07080C]/10 rounded-2xl p-6 space-y-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#3B6EA5]">
-                  02 — What I Work On
-                </p>
-                <h3 className="font-serif text-2xl text-[#07080C]">
-                  Full-Stack &amp; Browser Media
-                </h3>
-                <p className="text-sm leading-relaxed text-[#07080C]/75">
-                  Full-Stack Developer Intern at Marvedge (Nov 2026 – Present), shipping
-                  client-side MP4-to-GIF, GIF Compressor, and Favicon Generator tools alongside
-                  shared video core, Vitest QA, and CSP security.
-                </p>
-              </div>
-
-              {/* 3. WHAT I BUILD */}
-              <div className="bg-white border border-[#07080C]/10 rounded-2xl p-6 space-y-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#3B6EA5]">
-                  03 — What I Build
-                </p>
-                <h3 className="font-serif text-2xl text-[#07080C]">
-                  Deterministic Systems
-                </h3>
-                <p className="text-sm leading-relaxed text-[#07080C]/75">
-                  From AST-driven code tools to real-time AI workspaces:
-                </p>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {[
-                    'DevPilot',
-                    'TaskFlow',
-                    'Vaani AI Workspace',
-                    'AI-Driven ID Verification',
-                  ].map((name) => (
-                    <a
-                      key={name}
-                      href="#projects"
-                      className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#84AFE5]/20 text-[#07080C] hover:bg-[#84AFE5]/40 transition-colors"
-                    >
-                      {name}
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {/* 4. HOW I APPROACH ENGINEERING */}
-              <div className="bg-white border border-[#07080C]/10 rounded-2xl p-6 space-y-3 md:col-span-1 lg:col-span-1">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#3B6EA5]">
-                  04 — How I Approach Engineering
-                </p>
-                <h3 className="font-serif text-2xl text-[#07080C]">
-                  Verify, Don&apos;t Guess
-                </h3>
-                <p className="text-sm leading-relaxed text-[#07080C]/75">
-                  Offload heavy media work to Web Workers, enforce strict CSP nonces and
-                  typed boundaries, and back every feature with Pytest, Vitest, and browser
-                  smoke tests.
-                </p>
-              </div>
-
-              {/* 5. WHAT I AM WORKING TOWARDS */}
-              <div className="bg-white border border-[#07080C]/10 rounded-2xl p-6 space-y-3 md:col-span-1 lg:col-span-2">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#3B6EA5]">
-                  05 — What I Am Working Towards
-                </p>
-                <h3 className="font-serif text-2xl text-[#07080C]">
-                  High-Reliability Product Engineering
-                </h3>
-                <p className="text-sm leading-relaxed text-[#07080C]/75">
-                  Joining a product engineering team where I can own end-to-end full-stack
-                  architecture—combining clean React/TypeScript interfaces, resilient FastAPI
-                  and Node.js backends, and privacy-first browser-native capabilities.
-                </p>
-              </div>
-            </div>
-
-            {/* Compact Core Stack Strip */}
-            <div className="bg-white border border-[#07080C]/10 rounded-2xl px-5 py-4 flex flex-wrap items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#07080C]/60 mr-2">
-                Core Stack
-              </span>
-              {CORE_STACK.map((tech) => (
-                <span
-                  key={tech}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F2] border border-[#07080C]/10 text-xs font-medium text-[#07080C]"
-                >
-                  <TechLogo name={tech} className="w-3.5 h-3.5" />
-                  <span>{tech}</span>
-                </span>
               ))}
             </div>
           </div>
