@@ -54,7 +54,7 @@ export default function Recognition() {
       id="recognition"
       className="relative bg-[#07080C] text-[#F4F4F2] pt-24 pb-28 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-14">
+      <div className="w-full px-5 sm:px-8 lg:px-10 space-y-14">
         <div className="section-label text-[#9A9CA3]">
           <span className="section-label-dot" />
           <span>07 — Recognition</span>

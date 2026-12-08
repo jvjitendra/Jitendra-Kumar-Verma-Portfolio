@@ -20,7 +20,7 @@ export default function PersonalEditorial() {
       id="beyond-code"
       className="py-24 relative bg-[#07080C] text-[#F1F5F9] border-t border-white/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-10">
+      <div className="w-full px-5 sm:px-8 lg:px-10">
         {/* Section Label */}
         <div className="section-label text-[#84AFE5] mb-8">
           <span className="w-1 h-1 rounded-full bg-[#84AFE5]" />

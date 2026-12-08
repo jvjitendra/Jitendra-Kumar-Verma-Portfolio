@@ -151,7 +151,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         {/* Left Column */}
         <div className="lg:col-span-7 space-y-6">
           <div className="section-label text-[#9A9CA3]">

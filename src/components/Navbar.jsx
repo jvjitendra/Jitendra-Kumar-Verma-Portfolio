@@ -28,7 +28,7 @@ export default function Navbar() {
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between">
+      <div className="w-full px-5 sm:px-8 lg:px-10 flex items-center justify-between">
         {/* Wordmark */}
         <a
           href="#hero"

@@ -46,7 +46,7 @@ export default function WorkExperience() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 space-y-14">
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-10 space-y-14">
         <div className="section-label text-[#9A9CA3]">
           <span className="section-label-dot" />
           <span>03 — Work / The Studio</span>

@@ -230,7 +230,7 @@ export default function TechnicalSkills() {
       id="skills"
       className="relative bg-[#FFFFFF] text-[#0A0B0F] pt-24 pb-44 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+      <div className="w-full px-5 sm:px-8 lg:px-10 space-y-10">
         <div className="section-label text-[#0A0B0F]/70">
           <span className="section-label-dot" />
           <span>05 — Skills</span>

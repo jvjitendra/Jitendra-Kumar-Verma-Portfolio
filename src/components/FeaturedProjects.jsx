@@ -17,7 +17,7 @@ export default function FeaturedProjects() {
       id="projects"
       className="relative bg-[#11141B] text-[#F4F4F2] pt-24 pb-44 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-12">
+      <div className="w-full px-5 sm:px-8 lg:px-10 space-y-12">
         <div className="section-label text-[#9A9CA3]">
           <span className="section-label-dot" />
           <span>04 — Core Projects</span>

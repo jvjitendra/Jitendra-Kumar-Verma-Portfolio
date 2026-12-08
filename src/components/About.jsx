@@ -137,7 +137,7 @@ export default function About() {
           <div />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
+        <div className="relative z-10 w-full px-5 sm:px-8 lg:px-10">
           <div className="section-label text-[#0A0B0F] mb-10">
             <span className="w-1 h-1 rounded-full bg-[#0A0B0F]" />
             <span>02 — Why Me</span>
@@ -200,7 +200,7 @@ export default function About() {
           aria-hidden="true"
         />
 
-        <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="w-full px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left: Arch-framed portrait */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="w-full max-w-sm aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden border border-white/15 bg-[#11141B] shadow-2xl">
@@ -249,7 +249,7 @@ export default function About() {
         </div>
 
         {/* 5 Editorial Information Cards + Core Stack Strip */}
-        <div className="max-w-7xl mx-auto px-6 md:px-10 mt-16 space-y-8">
+        <div className="w-full px-5 sm:px-8 lg:px-10 mt-16 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
             {/* 01 — WHO I AM */}
             <div className="md:col-span-2 bg-white border border-[#07080C]/10 rounded-2xl p-6 flex flex-col justify-between space-y-4">

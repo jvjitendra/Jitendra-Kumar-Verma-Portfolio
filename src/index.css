@@ -25,6 +25,11 @@
   color: #F4F4F2;
 }
 
+html, body, #root {
+  width: 100%;
+  overflow-x: hidden;
+}
+
 html {
   background-color: #07080C;
   color: #F4F4F2;
@@ -34,7 +39,6 @@ body {
   background-color: #07080C;
   color: #F4F4F2;
   font-family: "Inter Tight Variable", system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
 }
 
 .font-serif {
@@ -148,6 +152,25 @@ body {
   }
 }
 
+@keyframes journeyNumberPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.journey-number-pop {
+  animation: journeyNumberPop 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .journey-radial-glow {
   animation: journeyRadialGlow 750ms ease-out forwards;
 }
@@ -170,5 +193,8 @@ body {
   .journey-sparkle {
     animation: none !important;
     opacity: 0 !important;
+  }
+  .journey-number-pop {
+    animation: none !important;
   }
 }

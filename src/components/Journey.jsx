@@ -88,7 +88,7 @@ export default function Journey() {
       id="journey"
       className="relative bg-[#84AFE5] text-[#0A0B0F] pt-24 pb-44 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-14">
+      <div className="w-full px-5 sm:px-8 lg:px-10 space-y-14">
         <div className="section-label text-[#0A0B0F]">
           <span className="w-1 h-1 rounded-full bg-[#0A0B0F]" />
           <span>06 — Journey</span>
@@ -164,7 +164,10 @@ export default function Journey() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0A0B0F]/70">
                   MILESTONE
                 </span>
-                <span className="font-serif text-4xl text-[#080A0E] mt-1">
+                <span
+                  key={milestoneNumber}
+                  className="journey-number-pop font-serif text-4xl text-[#080A0E] mt-1"
+                >
                   {milestoneNumber}
                 </span>
               </div>
