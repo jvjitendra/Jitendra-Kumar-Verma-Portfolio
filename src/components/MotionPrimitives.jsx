@@ -344,11 +344,12 @@ export function AnimatedCounter({
   duration = 1200,
   prefix = '',
   suffix = '',
+  padZero = false,
   className = '',
 }) {
   const reduced = useReducedMotion();
   const ref = useRef(null);
-  const startValue = value === 0 ? 0 : decimals > 0 ? 0.1 : 1;
+  const startValue = 0;
   const [displayValue, setDisplayValue] = useState(() => (reduced ? value : startValue));
 
   useEffect(() => {
@@ -406,7 +407,11 @@ export function AnimatedCounter({
     };
   }, [value, duration, reduced]);
 
-  const formatted = Number(displayValue).toFixed(decimals);
+  const rawFormatted = Number(displayValue).toFixed(decimals);
+  const formatted =
+    padZero && Number(displayValue) < 10
+      ? rawFormatted.padStart(decimals > 0 ? decimals + 3 : 2, '0')
+      : rawFormatted;
 
   return (
     <span ref={ref} className={className}>

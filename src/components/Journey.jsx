@@ -76,6 +76,9 @@ export default function Journey() {
   const radius = 112;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - progress * 0.75);
+  const isMajorMilestone = activeIdx >= 2;
+  const activeSweepDeg = progress * 270;
+  const dialTicks = Array.from({ length: 16 }, (_, i) => (i / 15) * 270);
 
   const handleSelectMilestone = (idx) => {
     if (idx === activeIdx) return;
@@ -106,12 +109,24 @@ export default function Journey() {
                   className="absolute inset-0 pointer-events-none"
                   aria-hidden="true"
                 >
-                  <div className="journey-radial-glow absolute inset-4 rounded-full" />
+                  <div
+                    className={`${
+                      isMajorMilestone ? 'journey-radial-glow-major inset-2' : 'journey-radial-glow inset-4'
+                    } absolute rounded-full`}
+                  />
                   <div className="journey-pulse-ring absolute inset-3 rounded-full border border-white/70" />
+                  {isMajorMilestone && (
+                    <div
+                      className="journey-pulse-ring absolute inset-1 rounded-full border border-white/45"
+                      style={{ animationDelay: '110ms' }}
+                    />
+                  )}
                   {SPARKLE_POSITIONS.map((pos, i) => (
                     <span
                       key={i}
-                      className="journey-sparkle absolute w-1.5 h-1.5 rounded-full bg-white"
+                      className={`journey-sparkle absolute rounded-full bg-white ${
+                        isMajorMilestone ? 'w-2 h-2' : 'w-1.5 h-1.5'
+                      }`}
                       style={{
                         top: pos.top,
                         left: pos.left,
@@ -145,6 +160,24 @@ export default function Journey() {
                   strokeDashoffset={dashOffset}
                   className="transition-all duration-500 ease-out"
                 />
+                {/* 16 Radial Ticks (r=108 to r=115) */}
+                {dialTicks.map((deg, idx) => {
+                  const isHighlighted = deg <= activeSweepDeg + 0.5;
+                  return (
+                    <line
+                      key={idx}
+                      x1={130 + 108}
+                      y1={130}
+                      x2={130 + 115}
+                      y2={130}
+                      stroke={isHighlighted ? '#FFFFFF' : 'rgba(10, 11, 15, 0.24)'}
+                      strokeWidth={isHighlighted ? '2' : '1.25'}
+                      strokeLinecap="round"
+                      transform={`rotate(${deg} 130 130)`}
+                      className="transition-colors duration-300"
+                    />
+                  );
+                })}
                 {/* Outer Ring Dial Hand (r=86 to r=102, clear of center text) */}
                 <line
                   x1={130 + 86}
@@ -164,31 +197,43 @@ export default function Journey() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#0A0B0F]/70">
                   MILESTONE
                 </span>
-                <span
-                  key={milestoneNumber}
-                  className="journey-number-pop font-serif text-4xl text-[#080A0E] mt-1"
-                >
-                  {milestoneNumber}
-                </span>
+                <div className="overflow-hidden mt-1 h-10 flex items-center justify-center">
+                  <span
+                    key={milestoneNumber}
+                    className="journey-odometer-roll font-serif text-4xl text-[#080A0E]"
+                  >
+                    {milestoneNumber}
+                  </span>
+                </div>
               </div>
             </div>
 
             {/* Milestone Navigation */}
             <div className="flex flex-wrap items-center justify-center gap-2.5 mt-6">
-              {MILESTONES.map((item, idx) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => handleSelectMilestone(idx)}
-                  className={`px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.12em] transition-all ${
-                    idx === activeIdx
-                      ? 'bg-[#0A0B0F] text-[#FFFFFF]'
-                      : 'bg-white/30 text-[#0A0B0F] hover:bg-white/60'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+              {MILESTONES.map((item, idx) => {
+                const isActive = idx === activeIdx;
+                const isCompleted = idx < activeIdx;
+                return (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => handleSelectMilestone(idx)}
+                    aria-pressed={isActive}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.12em] transition-all ${
+                      isActive
+                        ? 'bg-[#0A0B0F] text-[#FFFFFF] shadow-md ring-2 ring-white/45'
+                        : isCompleted
+                        ? 'bg-white/65 text-[#0A0B0F] border border-[#0A0B0F]/25 hover:bg-white/85'
+                        : 'bg-white/25 text-[#0A0B0F]/75 hover:bg-white/55 hover:text-[#0A0B0F]'
+                    }`}
+                  >
+                    {isCompleted && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0A0B0F]" aria-hidden="true" />
+                    )}
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 

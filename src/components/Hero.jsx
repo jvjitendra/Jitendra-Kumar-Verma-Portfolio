@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { FirstVisitText, markFirstVisitComplete } from './FirstVisitReveal';
 
 const CYLINDER_SCREENS = [
   '/assets/projects/devpilot.png',
@@ -99,10 +100,24 @@ export default function Hero() {
     };
     window.addEventListener('resize', handleResize);
 
+    let targetMouseX = 0;
+    let targetMouseY = 0;
+    const handlePointerMove = (e) => {
+      if (prefersReducedMotion) return;
+      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    };
+    if (!prefersReducedMotion) {
+      window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    }
+
     let rafId = 0;
     const renderFrame = () => {
       if (isVisible && !prefersReducedMotion) {
         group.rotation.y += 0.0022;
+        camera.position.x += (targetMouseX * 0.38 - camera.position.x) * 0.05;
+        camera.position.y += (0.2 - targetMouseY * 0.22 - camera.position.y) * 0.05;
+        camera.lookAt(0, 0, 0);
       }
       renderer.render(scene, camera);
       if (!prefersReducedMotion) {
@@ -115,6 +130,7 @@ export default function Hero() {
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('pointermove', handlePointerMove);
       observer.disconnect();
       meshes.forEach((mesh) => {
         mesh.geometry.dispose();
@@ -165,9 +181,9 @@ export default function Hero() {
           </p>
 
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] leading-[1.02] tracking-tight text-[#FFFFFF]">
-            Full-Stack Developer &amp;
+            <FirstVisitText text="Full-Stack Developer &" />
             <br />
-            <span className="italic font-normal text-[#84AFE5]">Software Engineer</span>
+            <FirstVisitText text="Software Engineer" className="italic font-normal text-[#84AFE5]" />
           </h1>
 
           <p className="text-sm sm:text-base leading-relaxed text-[#9A9CA3] max-w-xl">
@@ -190,16 +206,22 @@ export default function Hero() {
 
         {/* Right Portrait */}
         <div className="lg:col-span-5 flex justify-center lg:justify-end">
-          <div className="relative w-64 sm:w-80 lg:w-[380px] aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border border-white/15 bg-[#11141B] shadow-[0_30px_80px_rgba(0,0,0,0.7)]">
-            <img
-              src="/assets/dp_picture.jpeg"
-              alt="Jitendra Kumar Verma"
-              className="w-full h-full object-cover object-top"
-            />
+          <div className="relative w-64 sm:w-80 lg:w-[380px] aspect-[4/5]">
             <div
-              className="absolute inset-0 bg-gradient-to-t from-[#07080C]/70 via-transparent to-transparent"
+              className="pointer-events-none absolute -inset-3 rounded-t-full rounded-b-3xl bg-[#84AFE5]/20 blur-2xl"
               aria-hidden="true"
             />
+            <div className="relative w-full h-full rounded-t-full rounded-b-3xl overflow-hidden border border-white/15 bg-[#11141B] shadow-[0_30px_80px_rgba(0,0,0,0.7)]">
+              <img
+                src="/assets/dp_picture.jpeg"
+                alt="Jitendra Kumar Verma"
+                className="w-full h-full object-cover object-top"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#07080C]/70 via-transparent to-transparent"
+                aria-hidden="true"
+              />
+            </div>
           </div>
         </div>
       </div>

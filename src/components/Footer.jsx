@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { FirstVisitText } from './FirstVisitReveal';
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
@@ -52,8 +53,8 @@ export default function Footer() {
         </div>
 
         <h2 className="font-serif text-4xl sm:text-6xl text-[#FFFFFF] leading-tight">
-          Have an idea?{' '}
-          <span className="italic font-normal text-[#84AFE5]">Let&apos;s build it calmly.</span>
+          <FirstVisitText text="Have an idea?" />{' '}
+          <FirstVisitText text="Let's build it calmly." className="italic font-normal text-[#84AFE5]" />
         </h2>
 
         {/* White Email Pill with Click-to-Copy */}
@@ -80,7 +81,7 @@ export default function Footer() {
             href={PERSONAL_INFO.socials.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#FFFFFF] transition-colors"
+            className="hover:text-[#FFFFFF] hover:-translate-y-0.5 transition-all duration-300 delay-0"
           >
             GitHub ↗
           </a>
@@ -88,7 +89,7 @@ export default function Footer() {
             href={PERSONAL_INFO.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#FFFFFF] transition-colors"
+            className="hover:text-[#FFFFFF] hover:-translate-y-0.5 transition-all duration-300 delay-75"
           >
             LinkedIn ↗
           </a>
@@ -96,13 +97,13 @@ export default function Footer() {
             href="/documents/Jitendra_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#FFFFFF] transition-colors"
+            className="hover:text-[#FFFFFF] hover:-translate-y-0.5 transition-all duration-300 delay-150"
           >
             Resume ↗
           </a>
         </div>
 
-        <p className="font-script text-4xl text-[#F4F4F2]/85 pt-2">
+        <p className="footer-signature-reveal font-script text-4xl text-[#F4F4F2]/85 pt-2">
           Jitendra Verma
         </p>
 

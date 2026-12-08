@@ -1,4 +1,5 @@
 import { AnimatedCounter } from './MotionPrimitives';
+import { FirstVisitText } from './FirstVisitReveal';
 
 const ACHIEVEMENTS = [
   { value: 7.32, decimals: 2, suffix: ' / 10', metric: '7.32 / 10', label: 'B.E. CSE (LEET) • Chandigarh University • 4 Semesters CR • Top 10 • Zero Backlogs' },
@@ -62,7 +63,7 @@ export default function Recognition() {
         </div>
 
         <h2 className="font-serif text-4xl sm:text-5xl text-[#FFFFFF]">
-          The numbers, and the paper
+          <FirstVisitText text="The numbers, and the paper" />
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -71,9 +72,13 @@ export default function Recognition() {
             {ACHIEVEMENTS.map((item) => (
               <div
                 key={item.metric}
-                className="p-6 rounded-2xl border border-white/10 bg-[#11141B] space-y-2"
+                className="relative overflow-hidden group p-6 rounded-2xl border border-white/10 bg-[#11141B] space-y-2 transition-colors duration-300 hover:border-[#84AFE5]/40"
               >
-                <div className="font-serif text-3xl sm:text-4xl text-[#84AFE5]">
+                <div
+                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-[#84AFE5]/10 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="relative font-serif text-3xl sm:text-4xl text-[#84AFE5]">
                   <AnimatedCounter
                     value={item.value}
                     decimals={item.decimals}
@@ -81,7 +86,7 @@ export default function Recognition() {
                     suffix={item.suffix || ''}
                   />
                 </div>
-                <div className="text-xs sm:text-sm text-[#9A9CA3] leading-relaxed">
+                <div className="relative text-xs sm:text-sm text-[#9A9CA3] leading-relaxed">
                   {item.label}
                 </div>
               </div>
@@ -93,7 +98,7 @@ export default function Recognition() {
             {CERTIFICATIONS.map((cert, idx) => (
               <div
                 key={cert.title}
-                className="py-5 flex items-start justify-between gap-4 group"
+                className="relative py-5 flex items-start justify-between gap-4 group"
               >
                 <div className="flex items-baseline gap-4">
                   <span className="font-mono text-[11px] text-[#84AFE5] shrink-0">
@@ -114,6 +119,10 @@ export default function Recognition() {
                 <span className="font-mono text-xs text-[#84AFE5] shrink-0 pt-1">
                   {cert.year}
                 </span>
+                <span
+                  className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-[#84AFE5]/80 via-[#84AFE5]/35 to-transparent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"
+                  aria-hidden="true"
+                />
               </div>
             ))}
           </div>

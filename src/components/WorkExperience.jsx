@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { X, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { WORK_EXPERIENCE, DETAILED_PROJECTS } from '../data/portfolioData';
+import { AnimatedCounter } from './MotionPrimitives';
+import { FirstVisitText } from './FirstVisitReveal';
 
 const SCREENING_REEL = [
   {
@@ -60,7 +62,9 @@ export default function WorkExperience() {
               Now screening
             </p>
             <h2 className="font-serif text-4xl sm:text-5xl text-[#FFFFFF]">
-              {activeIndex === 0 ? 'Marvedge — Full-Stack Developer Intern' : current.title}
+              <FirstVisitText
+                text={activeIndex === 0 ? 'Marvedge — Full-Stack Developer Intern' : current.title}
+              />
             </h2>
           </div>
 
@@ -165,6 +169,28 @@ export default function WorkExperience() {
                     )}
                   </div>
                 </div>
+                {activeIndex === 0 && (
+                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
+                    <div className="rounded-xl bg-[#0A0B0F] border border-white/10 px-3 py-2 text-center">
+                      <div className="font-serif text-lg text-[#FFFFFF]">
+                        <AnimatedCounter value={450.4} decimals={1} suffix=" KB" />
+                      </div>
+                      <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#9A9CA3]">Input</div>
+                    </div>
+                    <div className="rounded-xl bg-[#0A0B0F] border border-white/10 px-3 py-2 text-center">
+                      <div className="font-serif text-lg text-[#FFFFFF]">
+                        <AnimatedCounter value={61.2} decimals={1} suffix=" KB" />
+                      </div>
+                      <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#9A9CA3]">Output</div>
+                    </div>
+                    <div className="rounded-xl bg-[#0A0B0F] border border-white/10 px-3 py-2 text-center">
+                      <div className="font-serif text-lg text-[#84AFE5]">
+                        <AnimatedCounter value={86} decimals={0} suffix="%" />
+                      </div>
+                      <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#9A9CA3]">Reduced</div>
+                    </div>
+                  </div>
+                )}
                 <p className="text-sm leading-relaxed text-[#9A9CA3]">
                   {current.caption}
                 </p>

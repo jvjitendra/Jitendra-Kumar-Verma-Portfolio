@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { FirstVisitText } from './FirstVisitReveal';
 import TechLogo from './TechIcons';
+import { AnimatedCounter } from './MotionPrimitives';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,26 +55,6 @@ export default function About() {
     if (prefersReducedMotion) return undefined;
 
     const ctx = gsap.context(() => {
-      // Animate counters when entering Why Me
-      COUNTERS.forEach((item, idx) => {
-        const el = counterRefs.current[idx];
-        if (!el) return;
-        const obj = { val: 0 };
-        gsap.to(obj, {
-          val: item.value,
-          duration: 1.4,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 70%',
-            once: true,
-          },
-          onUpdate: () => {
-            el.textContent = item.decimals > 0 ? obj.val.toFixed(item.decimals) : Math.round(obj.val).toString();
-          },
-        });
-      });
-
       // Shrink arch slightly on scroll
       if (archRef.current) {
         gsap.fromTo(
@@ -157,15 +139,10 @@ export default function About() {
             className="max-w-3xl mx-auto rounded-t-[160px] rounded-b-3xl bg-[#07080C] text-[#F4F4F2] px-8 py-14 sm:px-12 sm:py-16 shadow-[0_30px_90px_rgba(7,8,12,0.35)] border border-white/10"
           >
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
-              {COUNTERS.map((item, idx) => (
+              {COUNTERS.map((item) => (
                 <div key={item.label} className="space-y-2">
-                  <div
-                    ref={(el) => {
-                      counterRefs.current[idx] = el;
-                    }}
-                    className="font-serif text-4xl sm:text-5xl text-[#FFFFFF] tracking-tight"
-                  >
-                    {item.decimals > 0 ? item.value.toFixed(item.decimals) : item.value}
+                  <div className="font-serif text-4xl sm:text-5xl text-[#FFFFFF] tracking-tight">
+                    <AnimatedCounter value={item.value} decimals={item.decimals} />
                   </div>
                   <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#84AFE5]">
                     {item.label}
@@ -222,8 +199,8 @@ export default function About() {
             </div>
 
             <h2 className="font-serif text-4xl sm:text-5xl text-[#FFFFFF] leading-tight">
-              Engineering systems with{' '}
-              <span className="italic font-normal text-[#84AFE5]">clarity &amp; discipline.</span>
+              <FirstVisitText text="Engineering systems with" />{' '}
+              <FirstVisitText text="clarity & discipline." className="italic font-normal text-[#84AFE5]" />
             </h2>
 
             <p className="text-base sm:text-lg leading-relaxed text-[#9A9CA3]">

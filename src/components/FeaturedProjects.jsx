@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink, Code2 } from 'lucide-react';
 import { DETAILED_PROJECTS } from '../data/portfolioData';
+import { FirstVisitText } from './FirstVisitReveal';
 
 export default function FeaturedProjects() {
   const coreProjects = DETAILED_PROJECTS;
@@ -45,7 +46,7 @@ export default function FeaturedProjects() {
                 {project.badge} • {project.timeline}
               </span>
               <h2 className="font-serif text-4xl sm:text-5xl text-[#FFFFFF]">
-                {project.title}
+                <FirstVisitText text={project.title} />
               </h2>
             </div>
 

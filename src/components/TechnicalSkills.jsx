@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SKILL_GROUPS } from '../data/portfolioData';
 import TechLogo from './TechIcons';
+import { FirstVisitText } from './FirstVisitReveal';
 
 const ALL_SKILLS = SKILL_GROUPS.flatMap((group) => group.items || group.skills || []).filter(Boolean);
 const CATEGORIES = ['All', ...SKILL_GROUPS.map((group) => group.category)];
@@ -239,7 +240,7 @@ export default function TechnicalSkills() {
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <h2 className="font-serif text-4xl sm:text-5xl text-[#0A0B0F]">
-            The stack, in your hands
+            <FirstVisitText text="The stack, in your hands" />
           </h2>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0A0B0F]/60">
             Drag, throw, or nudge any skill
