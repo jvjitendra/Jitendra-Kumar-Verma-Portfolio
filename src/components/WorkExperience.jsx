@@ -60,7 +60,7 @@ export default function WorkExperience() {
               Now screening
             </p>
             <h2 className="font-serif text-4xl sm:text-5xl text-[#FFFFFF]">
-              Selected work
+              {activeIndex === 0 ? 'Marvedge — Full-Stack Developer Intern' : current.title}
             </h2>
           </div>
 
@@ -207,7 +207,7 @@ export default function WorkExperience() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#84AFE5]">
-                  Marvedge • {marvedge.startDate} – {marvedge.endDate}
+                  Experience — Marvedge ({marvedge.startDate} – {marvedge.endDate})
                 </p>
                 <h3 className="font-serif text-2xl sm:text-3xl text-[#FFFFFF] mt-1">
                   Individual &amp; Shared Engineering Contributions
