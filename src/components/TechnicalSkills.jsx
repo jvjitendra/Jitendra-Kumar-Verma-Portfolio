@@ -1,104 +1,288 @@
-import React from 'react';
-import {
-  Code2,
-  Layout,
-  Server,
-  Database,
-  Sparkles,
-  CheckCircle2,
-  Wrench,
-  ShieldCheck,
-} from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { SKILL_GROUPS } from '../data/portfolioData';
-import { AnimatedCounter, LetterPortal } from './MotionPrimitives';
-import { TechLogo } from './TechIcons';
 
-const CATEGORY_ICONS = {
-  'Programming Languages': Code2,
-  'Frontend Development': Layout,
-  'Backend Development': Server,
-  Databases: Database,
-  'AI & Intelligent Applications': Sparkles,
-  'Testing & Quality Assurance': CheckCircle2,
-  'Developer Tools & Deployment': Wrench,
-  'Security & Performance': ShieldCheck,
-};
+const ALL_SKILLS = SKILL_GROUPS.flatMap((group) => group.items || group.skills || []).filter(Boolean);
+
+const TONES = [
+  { bg: '#07080C', text: '#FFFFFF', border: 'transparent' },
+  { bg: '#84AFE5', text: '#07080C', border: 'transparent' },
+  { bg: '#FFFFFF', text: '#07080C', border: 'rgba(7, 8, 12, 0.2)' },
+];
 
 export default function TechnicalSkills() {
+  const containerRef = useRef(null);
+  const ballRefs = useRef([]);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    if (mq.matches) return undefined;
+
+    const container = containerRef.current;
+    if (!container) return undefined;
+
+    let width = container.clientWidth;
+    let height = container.clientHeight;
+    let isVisible = false;
+    let rafId = 0;
+
+    const balls = ALL_SKILLS.map((label, i) => {
+      const r = Math.max(36, Math.min(54, 28 + label.length * 1.9));
+      const cols = Math.max(3, Math.floor(width / 120));
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      return {
+        x: 60 + col * ((width - 120) / Math.max(1, cols - 1)) + (Math.random() - 0.5) * 16,
+        y: 50 + row * 86 + (Math.random() - 0.5) * 10,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: 0,
+        r,
+      };
+    });
+
+    const pointer = { x: -9999, y: -9999, active: false, dragIdx: -1, lastX: 0, lastY: 0 };
+
+    const getLocalCoords = (clientX, clientY) => {
+      const rect = container.getBoundingClientRect();
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    };
+
+    const onPointerDown = (e) => {
+      const pt = getLocalCoords(e.clientX, e.clientY);
+      pointer.x = pt.x;
+      pointer.y = pt.y;
+      pointer.lastX = pt.x;
+      pointer.lastY = pt.y;
+      pointer.active = true;
+
+      for (let i = balls.length - 1; i >= 0; i -= 1) {
+        const b = balls[i];
+        const dx = pt.x - b.x;
+        const dy = pt.y - b.y;
+        if (dx * dx + dy * dy <= b.r * b.r) {
+          pointer.dragIdx = i;
+          break;
+        }
+      }
+    };
+
+    const onPointerMove = (e) => {
+      const pt = getLocalCoords(e.clientX, e.clientY);
+      pointer.lastX = pointer.x;
+      pointer.lastY = pointer.y;
+      pointer.x = pt.x;
+      pointer.y = pt.y;
+      pointer.active = true;
+
+      if (pointer.dragIdx !== -1) {
+        const b = balls[pointer.dragIdx];
+        b.x = pt.x;
+        b.y = pt.y;
+        b.vx = (pt.x - pointer.lastX) * 0.45;
+        b.vy = (pt.y - pointer.lastY) * 0.45;
+      }
+    };
+
+    const onPointerUp = () => {
+      pointer.dragIdx = -1;
+    };
+
+    const onPointerLeave = () => {
+      pointer.active = false;
+      pointer.dragIdx = -1;
+    };
+
+    container.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    container.addEventListener('pointerleave', onPointerLeave);
+
+    const onResize = () => {
+      width = container.clientWidth;
+      height = container.clientHeight;
+    };
+    window.addEventListener('resize', onResize);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(container);
+
+    const step = () => {
+      if (isVisible) {
+        const gravity = 0.24;
+        const damping = 0.992;
+        const bounce = 0.72;
+
+        for (let i = 0; i < balls.length; i += 1) {
+          const b = balls[i];
+          if (i === pointer.dragIdx) continue;
+
+          b.vy += gravity;
+          b.vx *= damping;
+          b.vy *= damping;
+
+          // Cursor push
+          if (pointer.active && pointer.dragIdx === -1) {
+            const dx = b.x - pointer.x;
+            const dy = b.y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            const minDist = b.r + 56;
+            if (distSq < minDist * minDist && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const force = ((minDist - dist) / minDist) * 1.15;
+              b.vx += (dx / dist) * force;
+              b.vy += (dy / dist) * force;
+            }
+          }
+
+          b.x += b.vx;
+          b.y += b.vy;
+
+          if (b.x - b.r < 0) {
+            b.x = b.r;
+            b.vx *= -bounce;
+          } else if (b.x + b.r > width) {
+            b.x = width - b.r;
+            b.vx *= -bounce;
+          }
+
+          if (b.y - b.r < 0) {
+            b.y = b.r;
+            b.vy *= -bounce;
+          } else if (b.y + b.r > height) {
+            b.y = height - b.r;
+            b.vy *= -bounce;
+          }
+        }
+
+        // 6 collision iterations
+        for (let iter = 0; iter < 6; iter += 1) {
+          for (let i = 0; i < balls.length; i += 1) {
+            for (let j = i + 1; j < balls.length; j += 1) {
+              const a = balls[i];
+              const b = balls[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const minDist = a.r + b.r + 4;
+              const distSq = dx * dx + dy * dy;
+              if (distSq < minDist * minDist && distSq > 0.001) {
+                const dist = Math.sqrt(distSq);
+                const overlap = (minDist - dist) * 0.5;
+                const nx = dx / dist;
+                const ny = dy / dist;
+
+                if (i !== pointer.dragIdx) {
+                  a.x -= nx * overlap;
+                  a.y -= ny * overlap;
+                }
+                if (j !== pointer.dragIdx) {
+                  b.x += nx * overlap;
+                  b.y += ny * overlap;
+                }
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < balls.length; i += 1) {
+          const el = ballRefs.current[i];
+          const b = balls[i];
+          if (el) {
+            el.style.transform = `translate3d(${b.x - b.r}px, ${b.y - b.r}px, 0)`;
+          }
+        }
+      }
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    rafId = window.requestAnimationFrame(step);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener('resize', onResize);
+      container.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      container.removeEventListener('pointerleave', onPointerLeave);
+    };
+  }, []);
+
   return (
     <section
       id="skills"
-      className="bg-[#F2F0E9] text-[#0B3048] py-24 md:py-32 border-t border-[#0B3048]/10"
+      className="relative bg-[#FFFFFF] text-[#0A0B0F] pt-24 pb-44 overflow-hidden"
     >
-      <div className="w-full px-[5%] lg:px-[6%]">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-          <div className="space-y-4">
-            <LetterPortal>
-              <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-[#0B3048] bg-[#B9F12F] px-3 py-1 rounded-md font-bold">
-                04 / Capabilities
-              </span>
-            </LetterPortal>
-            <LetterPortal delay={80}>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B3048]">
-                Technical Stack
-              </h2>
-            </LetterPortal>
+      <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-10">
+        <div className="section-label text-[#0A0B0F]/70">
+          <span className="section-label-dot" />
+          <span>05 — Skills</span>
+          <span className="section-label-line" />
+        </div>
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h2 className="font-serif text-4xl sm:text-5xl text-[#0A0B0F]">
+            The stack, in your hands
+          </h2>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#0A0B0F]/60">
+            Drag, throw, or nudge any skill
+          </p>
+        </div>
+
+        {reducedMotion ? (
+          <div className="flex flex-wrap gap-3 pt-4">
+            {ALL_SKILLS.map((skill, idx) => {
+              const tone = TONES[idx % TONES.length];
+              return (
+                <span
+                  key={skill}
+                  className="px-4 py-2 rounded-full font-mono text-xs"
+                  style={{
+                    backgroundColor: tone.bg,
+                    color: tone.text,
+                    border: `1px solid ${tone.border}`,
+                  }}
+                >
+                  {skill}
+                </span>
+              );
+            })}
           </div>
-          <LetterPortal delay={140}>
-            <p className="text-sm text-[#0B3048]/75 max-w-md leading-relaxed">
-              Languages, frameworks, databases, and engineering tools across{' '}
-              <AnimatedCounter value={8} className="font-mono font-bold text-[#0B3048] bg-[#B9F12F]/50 px-1.5 py-0.5 rounded" />{' '}
-              core capability domains.
-            </p>
-          </LetterPortal>
-        </div>
-
-        {/* 8-Category Capability Matrix */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SKILL_GROUPS.map((group, idx) => {
-            const IconComponent = CATEGORY_ICONS[group.category] || Code2;
-            return (
-              <LetterPortal key={group.category || idx} delay={idx * 60}>
-                <div className="editorial-panel-light rounded-2xl p-6 h-full flex flex-col justify-between border border-[#0B3048]/12 bg-white/60 hover:border-[#0B3048]/40 transition-all">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-[#0B3048]/10">
-                      <div className="flex items-center gap-2.5">
-                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#0B3048] text-[#B9F12F] shrink-0">
-                          <IconComponent size={16} />
-                        </span>
-                        <h3 className="text-sm font-bold tracking-tight text-[#0B3048] leading-snug">
-                          {group.category}
-                        </h3>
-                      </div>
-                      <span className="text-xs font-mono text-[#0B3048]/60 font-semibold shrink-0">
-                        0{idx + 1}
-                      </span>
-                    </div>
-
-                    {group.description && (
-                      <p className="text-xs text-[#0B3048]/70 leading-relaxed mb-4">
-                        {group.description}
-                      </p>
-                    )}
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {(group.skills || group.items || []).map((item) => (
-                        <span
-                          key={item}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F2F0E9] border border-[#0B3048]/12 text-xs font-medium text-[#0B3048]/90 hover:bg-[#B9F12F] hover:text-[#0B3048] hover:border-[#0B3048]/30 transition-colors"
-                        >
-                          <TechLogo name={item} className="w-3.5 h-3.5 shrink-0" />
-                          <span>{item}</span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+        ) : (
+          <div
+            ref={containerRef}
+            className="relative w-full h-[520px] sm:h-[560px] rounded-3xl border border-black/10 bg-[#F4F4F2]/60 overflow-hidden select-none touch-none cursor-grab active:cursor-grabbing"
+          >
+            {ALL_SKILLS.map((skill, idx) => {
+              const tone = TONES[idx % TONES.length];
+              const size = Math.max(72, Math.min(108, (28 + skill.length * 1.9) * 2));
+              return (
+                <div
+                  key={skill}
+                  ref={(el) => {
+                    ballRefs.current[idx] = el;
+                  }}
+                  className="absolute top-0 left-0 rounded-full flex items-center justify-center text-center px-2 font-mono text-[11px] font-medium leading-tight shadow-sm will-change-transform"
+                  style={{
+                    width: `${size}px`,
+                    height: `${size}px`,
+                    backgroundColor: tone.bg,
+                    color: tone.text,
+                    border: `1px solid ${tone.border}`,
+                  }}
+                >
+                  {skill}
                 </div>
-              </LetterPortal>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,155 +1,144 @@
-import React from 'react';
-import { ExternalLink, CheckCircle2 } from 'lucide-react';
-import { GithubIcon } from './BrandIcons';
+import { useState } from 'react';
+import { ExternalLink, Code2 } from 'lucide-react';
 import { DETAILED_PROJECTS } from '../data/portfolioData';
-import { LetterPortal } from './MotionPrimitives';
+
+const CORE_IDS = ['devpilot', 'taskflow', 'vaani'];
 
 export default function FeaturedProjects() {
+  const coreProjects = CORE_IDS.map((id) => DETAILED_PROJECTS.find((p) => p.id === id)).filter(Boolean);
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  const project = coreProjects[activeIdx] || coreProjects[0];
+
+  const displayUrl = project.liveUrl
+    ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    : `${project.id}.jitendraverma.dev`;
+
   return (
-    <section id="projects" className="bg-[#0B3048] text-[#F2F0E9] py-24 md:py-32">
-      <div className="w-full px-[5%] lg:px-[6%]">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20">
-          <div className="space-y-4">
-            <LetterPortal>
-              <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-[#B9F12F] font-semibold">
-                03 / Selected Work
-              </span>
-            </LetterPortal>
-            <LetterPortal delay={80}>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F2F0E9]">
-                Featured Projects
-              </h2>
-            </LetterPortal>
-          </div>
-          <LetterPortal delay={140}>
-            <p className="text-sm text-[#F2F0E9]/70 max-w-md leading-relaxed text-justify">
-              Full-stack systems, deterministic developer workspaces, and production APIs built across my engineering journey.
-            </p>
-          </LetterPortal>
+    <section
+      id="projects"
+      className="relative bg-[#11141B] text-[#F4F4F2] pt-24 pb-44 overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-6 md:px-10 space-y-12">
+        <div className="section-label text-[#9A9CA3]">
+          <span className="section-label-dot" />
+          <span>04 — Core Projects</span>
+          <span className="section-label-line" />
         </div>
 
-        {/* Alternating Large Showcases */}
-        <div className="space-y-24 md:space-y-32">
-          {DETAILED_PROJECTS.map((project, index) => {
-            const isReversed = index % 2 === 1;
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left: 3 Beats */}
+          <div className="lg:col-span-6 space-y-8">
+            <div className="space-y-2">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#84AFE5]">
+                {project.badge} • {project.timeline}
+              </span>
+              <h2 className="font-serif text-4xl sm:text-5xl text-[#FFFFFF]">
+                {project.title}
+              </h2>
+            </div>
 
-            return (
-              <LetterPortal key={project.id}>
-                <article className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                  {/* Visual Showcase Column */}
-                  <div
-                    className={`lg:col-span-6 ${
-                      isReversed ? 'lg:order-2' : 'lg:order-1'
-                    }`}
-                  >
-                    <div className="editorial-panel-dark rounded-3xl p-3 group">
-                      <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#1C253D]">
-                        {project.featuredImage ? (
-                          <img
-                            src={project.featuredImage}
-                            alt={project.title}
-                            className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center text-[#F2F0E9]/60 font-mono text-sm">
-                            {project.title}
-                          </div>
-                        )}
-                        <div className="absolute top-4 left-4">
-                          <span className="px-3 py-1 rounded-full bg-[#0B3048]/85 backdrop-blur-md border border-[#B9F12F]/45 text-xs font-mono text-[#F2F0E9]">
-                            {project.badge}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+            <div className="space-y-6 border-l border-white/15 pl-6">
+              <div className="space-y-1.5">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#84AFE5]">
+                  01. The problem
+                </h3>
+                <p className="text-sm sm:text-base leading-relaxed text-[#9A9CA3]">
+                  {project.problem}
+                </p>
+              </div>
 
-                  {/* Technical Detail Column */}
-                  <div
-                    className={`lg:col-span-6 space-y-6 ${
-                      isReversed ? 'lg:order-1' : 'lg:order-2'
-                    }`}
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-3 text-xs font-mono text-[#F2F0E9]/60">
-                        <span className="text-[#B9F12F]">0{index + 1}</span>
-                        <span>•</span>
-                        <span>{project.timeline}</span>
-                      </div>
-                      <h3 className="text-2xl sm:text-3xl font-bold text-[#F2F0E9]">
-                        {project.title}
-                      </h3>
-                      <p className="text-base font-medium text-[#B9F12F]">
-                        {project.tagline}
-                      </p>
-                    </div>
+              <div className="space-y-1.5">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#84AFE5]">
+                  02. What I built
+                </h3>
+                <p className="text-sm sm:text-base leading-relaxed text-[#F4F4F2]">
+                  {project.overview}
+                </p>
+              </div>
 
-                    <p className="text-sm sm:text-base text-[#F2F0E9]/75 leading-relaxed text-justify">
-                      {project.overview}
-                    </p>
+              <div className="space-y-1.5">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#84AFE5]">
+                  03. The result
+                </h3>
+                <p className="text-sm sm:text-base leading-relaxed text-[#9A9CA3]">
+                  {project.highlights?.[0]} — {project.architecture}
+                </p>
+              </div>
+            </div>
 
-                    {/* Key Highlights */}
-                    {project.highlights && project.highlights.length > 0 && (
-                      <ul className="space-y-2 pt-1">
-                        {project.highlights.slice(0, 4).map((highlight) => (
-                          <li
-                            key={highlight}
-                            className="flex items-start gap-2.5 text-sm text-[#F2F0E9]/90"
-                          >
-                            <CheckCircle2
-                              size={16}
-                              className="text-[#B9F12F] shrink-0 mt-0.5"
-                            />
-                            <span>{highlight}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+            {/* Links */}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFFFF] text-[#07080C] font-mono text-[11px] uppercase tracking-[0.16em] hover:bg-[#84AFE5] transition-colors"
+                >
+                  <span>Live Demo</span>
+                  <ExternalLink size={14} />
+                </a>
+              )}
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-[#F4F4F2] font-mono text-[11px] uppercase tracking-[0.16em] hover:border-[#84AFE5] hover:text-[#84AFE5] transition-colors"
+                >
+                  <Code2 size={14} />
+                  <span>GitHub</span>
+                </a>
+              )}
+            </div>
+          </div>
 
-                    {/* Tech Stack */}
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {project.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 rounded-md bg-[#1C253D] border border-[#F2F0E9]/12 text-xs font-mono text-[#F2F0E9]/85"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+          {/* Right: White Browser Window Mockup */}
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl overflow-hidden bg-[#FFFFFF] text-[#0A0B0F] shadow-[0_30px_90px_rgba(0,0,0,0.65)] border border-white/20">
+              {/* Browser Chrome */}
+              <div className="px-4 py-3 bg-[#F4F4F2] border-b border-black/10 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                </div>
+                <div className="flex-1 max-w-xs mx-auto px-3 py-1 rounded-full bg-white border border-black/10 text-center font-mono text-[10px] text-[#0A0B0F]/70 truncate">
+                  {displayUrl}
+                </div>
+                <div className="w-10 shrink-0" />
+              </div>
 
-                    {/* Links */}
-                    <div className="flex flex-wrap items-center gap-4 pt-2">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="btn-emerald px-5 py-2.5 text-xs inline-flex items-center gap-2"
-                        >
-                          <span>Live Demo</span>
-                          <ExternalLink size={14} />
-                        </a>
-                      )}
-                      {project.repoUrl && (
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="btn-obsidian-outline px-5 py-2.5 text-xs inline-flex items-center gap-2"
-                        >
-                          <GithubIcon className="w-3.5 h-3.5" />
-                          <span>Source Code</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              </LetterPortal>
-            );
-          })}
+              {/* Screenshot */}
+              <div className="aspect-[16/10] bg-[#07080C] overflow-hidden">
+                <img
+                  src={project.featuredImage}
+                  alt={project.title}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Clickable Bottom Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+          {coreProjects.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              className={`px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-[0.16em] transition-all ${
+                idx === activeIdx
+                  ? 'bg-[#84AFE5] text-[#07080C] font-bold'
+                  : 'bg-[#07080C] text-[#9A9CA3] border border-white/10 hover:text-[#FFFFFF]'
+              }`}
+            >
+              {String(idx + 1).padStart(2, '0')} · {item.title}
+            </button>
+          ))}
         </div>
       </div>
     </section>

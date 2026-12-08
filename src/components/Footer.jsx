@@ -1,72 +1,122 @@
-import React from 'react';
-import { ArrowUpRight, Mail, Download } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './BrandIcons';
+import { useState, useEffect } from 'react';
+import { Check, Copy } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { MagneticButton } from './MotionPrimitives';
 
-export default function Footer({ onOpenContact }) {
+export default function Footer() {
+  const [copied, setCopied] = useState(false);
+  const [localTime, setLocalTime] = useState('');
+
+  useEffect(() => {
+    const updateTime = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        }).format(new Date());
+        setLocalTime(`${formatted} IST`);
+      } catch {
+        setLocalTime('');
+      }
+    };
+    updateTime();
+    const timer = window.setInterval(updateTime, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      window.location.href = `mailto:${PERSONAL_INFO.email}`;
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <footer className="bg-[#0B3048] text-[#F2F0E9] border-t border-[#F2F0E9]/10 py-16 md:py-20">
-      <div className="w-full px-[5%] lg:px-[6%]">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-12 border-b border-[#F2F0E9]/10">
-          <div className="space-y-3 max-w-xl">
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#B9F12F] font-semibold">
-              Available for Opportunities
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#F2F0E9]">
-              Ready to collaborate on your next engineering challenge.
-            </h2>
-          </div>
-
-          <MagneticButton
-            onClick={onOpenContact}
-            className="btn-emerald px-6 py-3.5 text-sm inline-flex items-center gap-2 self-start md:self-auto cursor-pointer"
-          >
-            <span>Get in Touch</span>
-            <ArrowUpRight size={16} />
-          </MagneticButton>
+    <footer
+      id="contact"
+      className="relative bg-[#07080C] text-[#F4F4F2] pt-20 pb-14 border-t border-white/10"
+    >
+      <div className="max-w-4xl mx-auto px-6 md:px-10 text-center space-y-10">
+        <div className="section-label text-[#9A9CA3] justify-center">
+          <span className="section-label-dot" />
+          <span>08 — Contact</span>
+          <span className="section-label-line max-w-[120px]" />
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F2F0E9]/65">
-          <p className="font-mono">
-            © {new Date().getFullYear()} {PERSONAL_INFO.name}. Engineered with React &amp; Tailwind CSS.
-          </p>
+        <h2 className="font-serif text-4xl sm:text-6xl text-[#FFFFFF] leading-tight">
+          Have an idea?{' '}
+          <span className="italic font-normal text-[#84AFE5]">Let&apos;s build it calmly.</span>
+        </h2>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <a
-              href="/documents/Jitendra_Resume.pdf"
-              download="Jitendra_Kumar_Verma_Resume.pdf"
-              className="hover:text-[#B9F12F] transition-colors inline-flex items-center gap-1.5"
-            >
-              <Download size={15} />
-              <span>Resume</span>
-            </a>
-            <a
-              href={PERSONAL_INFO.socials.github}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[#B9F12F] transition-colors inline-flex items-center gap-1.5"
-            >
-              <GithubIcon className="w-[15px] h-[15px]" />
-              <span>GitHub</span>
-            </a>
-            <a
-              href={PERSONAL_INFO.socials.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[#B9F12F] transition-colors inline-flex items-center gap-1.5"
-            >
-              <LinkedinIcon className="w-[15px] h-[15px]" />
-              <span>LinkedIn</span>
-            </a>
-            <button
-              onClick={onOpenContact}
-              className="hover:text-[#B9F12F] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Mail size={15} />
-              <span>Email</span>
-            </button>
+        {/* White Email Pill with Click-to-Copy */}
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#FFFFFF] text-[#07080C] font-mono text-xs sm:text-sm tracking-wide hover:bg-[#84AFE5] transition-colors shadow-lg"
+          >
+            <span>{PERSONAL_INFO.email}</span>
+            {copied ? <Check size={16} /> : <Copy size={16} />}
+          </button>
+        </div>
+
+        {copied && (
+          <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#84AFE5]">
+            Email copied to clipboard
           </div>
+        )}
+
+        {/* Links */}
+        <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-xs uppercase tracking-[0.18em] text-[#9A9CA3]">
+          <a
+            href={PERSONAL_INFO.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#FFFFFF] transition-colors"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href={PERSONAL_INFO.socials.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#FFFFFF] transition-colors"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href="/documents/Jitendra_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#FFFFFF] transition-colors"
+          >
+            Resume ↗
+          </a>
+        </div>
+
+        <p className="font-script text-4xl text-[#F4F4F2]/85 pt-2">
+          Jitendra Verma
+        </p>
+
+        {/* Bottom Meta Bar */}
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A9CA3]">
+          <span>© {new Date().getFullYear()} Jitendra Kumar Verma</span>
+          {localTime && <span>Chandigarh • {localTime}</span>}
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="hover:text-[#84AFE5] transition-colors"
+          >
+            Back to top ↑
+          </button>
         </div>
       </div>
     </footer>

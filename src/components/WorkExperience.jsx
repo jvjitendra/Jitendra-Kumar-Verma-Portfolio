@@ -1,244 +1,225 @@
-import React from 'react';
-import { ArrowUpRight, Briefcase, CheckCircle2, Cpu, Layers, Shield, Sparkles, Users } from 'lucide-react';
-import { AnimatedCounter, LetterPortal } from './MotionPrimitives';
+import { useState } from 'react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { WORK_EXPERIENCE, DETAILED_PROJECTS } from '../data/portfolioData';
 
-const INDIVIDUAL_CONTRIBUTIONS = [
+const SCREENING_REEL = [
   {
-    title: 'MP4 to GIF Engine',
-    metric: 'Client-Side FFmpeg.wasm',
-    description:
-      'Built a browser-native MP4-to-GIF conversion pipeline with custom FPS, resolution scaling, and palette optimization without server uploads.',
+    id: 'marvedge',
+    title: 'Marvedge Tools & Browser Media',
+    subtitle: 'Full-Stack Developer Intern • Nov 2026 – Present',
+    image: '/assets/marvedge/marvedge-tools.png',
+    caption: 'Client-side WebAssembly media tools, PDF/image pipelines, and high-throughput web utilities.',
   },
-  {
-    title: 'GIF Compressor',
-    metric: (
-      <>
-        ~<AnimatedCounter value={450.4} decimals={1} /> KB →{' '}
-        <AnimatedCounter value={61.2} decimals={1} /> KB (~
-        <AnimatedCounter value={86} />%)
-      </>
-    ),
-    description:
-      'Engineered an adaptive lossy/palette-reduction GIF compressor achieving ~86% size reduction on sample benchmarks while preserving visual clarity.',
-  },
-  {
-    title: 'Favicon Generator',
-    metric: 'Multi-Size Bundle Export',
-    description:
-      'Developed an instant favicon & app-icon generator producing crisp ICO/PNG assets across standard browser, iOS, and Android dimensions.',
-  },
-];
-
-const SHARED_CONTRIBUTIONS = [
-  {
-    icon: Cpu,
-    title: 'Shared Video Core',
-    description:
-      'Collaborated on reusable WebAssembly media processing utilities, worker lifecycle management, and memory-safe buffer cleanup.',
-  },
-  {
-    icon: Layers,
-    title: 'QA & Engineering',
-    description:
-      'Contributed to cross-browser regression testing, edge-case validation for large media files, and responsive UI polish.',
-  },
-  {
-    icon: Shield,
-    title: 'Security & Privacy',
-    description:
-      'Enforced zero-upload client-side execution so user media stays strictly within the local browser sandbox.',
-  },
+  ...DETAILED_PROJECTS.slice(0, 5).map((p) => ({
+    id: p.id,
+    title: p.title,
+    subtitle: `${p.badge} • ${p.timeline}`,
+    image: p.featuredImage,
+    caption: p.tagline,
+  })),
 ];
 
 export default function WorkExperience() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  const current = SCREENING_REEL[activeIndex];
+  const marvedge = WORK_EXPERIENCE?.[0];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + SCREENING_REEL.length) % SCREENING_REEL.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % SCREENING_REEL.length);
+  };
+
   return (
-    <section id="experience" className="bg-[#1C253D] text-[#F2F0E9] py-20 md:py-24 relative overflow-hidden">
-      <div className="w-full px-[5%] lg:px-[6%]">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-          <div className="space-y-4">
-            <LetterPortal>
-              <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-[#B9F12F] font-semibold">
-                02 / Experience
-              </span>
-            </LetterPortal>
-            <LetterPortal delay={80}>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F2F0E9]">
-                Professional Engineering
-              </h2>
-            </LetterPortal>
-          </div>
-          <LetterPortal delay={140}>
-            <p className="text-sm text-[#F2F0E9]/70 max-w-md leading-relaxed">
-              Production engineering experience building privacy-first, browser-native media tools and full-stack web workflows.
-            </p>
-          </LetterPortal>
+    <section
+      id="work"
+      className="relative bg-[#07080C] text-[#F4F4F2] pt-24 pb-44 overflow-hidden"
+    >
+      {/* Soft #84AFE5 Studio Glow */}
+      <div
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[420px] rounded-full pointer-events-none blur-[130px] opacity-20"
+        style={{ background: '#84AFE5' }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 space-y-14">
+        <div className="section-label text-[#9A9CA3]">
+          <span className="section-label-dot" />
+          <span>03 — Work / The Studio</span>
+          <span className="section-label-line" />
         </div>
 
-        {/* Marvedge Case-Study Container */}
-        <LetterPortal>
-          <div className="rounded-3xl bg-[#0B3048] border border-[#F2F0E9]/12 p-6 sm:p-10 lg:p-12 shadow-2xl">
-            {/* Role Header */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-[#F2F0E9]/10">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#B9F12F]/15 border border-[#B9F12F]/40 flex items-center justify-center text-[#B9F12F] shrink-0">
-                  <Briefcase size={22} />
+        {/* Header Row */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#84AFE5]">
+              Now screening
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl text-[#FFFFFF]">
+              Selected work
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-xs tracking-[0.2em] text-[#9A9CA3]">
+              {String(activeIndex + 1).padStart(2, '0')} / {String(SCREENING_REEL.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={handlePrev}
+              className="p-2.5 rounded-full border border-white/15 bg-[#11141B] hover:border-[#84AFE5] text-[#F4F4F2] transition-colors"
+              aria-label="Previous screening item"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              className="p-2.5 rounded-full border border-white/15 bg-[#11141B] hover:border-[#84AFE5] text-[#F4F4F2] transition-colors"
+              aria-label="Next screening item"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        </div>
+
+        {/* Curved 3D Reel */}
+        <div className="relative" style={{ perspective: '1400px' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Main 3D Screen */}
+            <div className="lg:col-span-8">
+              <div
+                className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#11141B] shadow-[0_40px_100px_rgba(0,0,0,0.85)] transition-transform duration-500"
+                style={{ transform: 'rotateY(-6deg)' }}
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#0A0B0F]">
+                  <img
+                    src={current.image}
+                    alt={current.title}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-2xl sm:text-3xl font-bold text-[#F2F0E9]">
-                      Marvedge
-                    </h3>
-                    <span className="px-3 py-1 rounded-full bg-[#B9F12F]/15 border border-[#B9F12F]/35 text-xs font-mono text-[#F2F0E9]">
-                      November 2026 – Present
-                    </span>
+                <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10 bg-[#11141B]/95">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#84AFE5]">
+                      {current.subtitle}
+                    </div>
+                    <h3 className="font-serif text-2xl text-[#FFFFFF] mt-1">{current.title}</h3>
                   </div>
-                  <p className="text-base font-medium text-[#B9F12F] mt-1">
-                    Full-Stack Developer Intern
-                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFFFFF] text-[#07080C] font-mono text-[11px] uppercase tracking-[0.16em] hover:bg-[#84AFE5] transition-colors shrink-0"
+                  >
+                    <span>Watch full screen</span>
+                    <span aria-hidden="true">↗</span>
+                  </button>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2">
-                {['React', 'TypeScript', 'FFmpeg.wasm', 'Canvas API', 'Tailwind CSS'].map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3 py-1 rounded-lg bg-[#1C253D] border border-[#F2F0E9]/12 text-xs font-mono text-[#F2F0E9]/80"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              {/* Reflective Floor */}
+              <div
+                className="h-10 mx-6 rounded-b-full opacity-25 blur-xl pointer-events-none"
+                style={{
+                  background: 'linear-gradient(90deg, transparent, rgba(132,175,229,0.5), transparent)',
+                }}
+                aria-hidden="true"
+              />
             </div>
 
-            {/* Two-Tier Contributions */}
-            <div className="grid lg:grid-cols-12 gap-8 pt-10">
-              {/* Individual Contributions */}
-              <div className="lg:col-span-7 space-y-6">
-                <div className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest text-[#B9F12F]">
-                  <Sparkles size={15} />
-                  <span>Individual Contributions</span>
+            {/* Verified Marvedge Internship Card */}
+            <div className="lg:col-span-4 space-y-5">
+              <div className="rounded-2xl border border-white/10 bg-[#11141B] p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#84AFE5]">
+                    {marvedge?.duration || 'Nov 2026 – Present'}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-[#84AFE5]/15 text-[#84AFE5] font-mono text-[10px] uppercase tracking-[0.14em]">
+                    Internship
+                  </span>
                 </div>
-
-                <div className="space-y-4">
-                  {INDIVIDUAL_CONTRIBUTIONS.map((item) => (
-                    <div
-                      key={item.title}
-                      className="rounded-2xl bg-[#1C253D]/60 border border-[#F2F0E9]/10 p-5 hover:border-[#B9F12F]/45 transition-colors"
+                <div>
+                  <h3 className="font-serif text-2xl text-[#FFFFFF]">
+                    {marvedge?.role || 'Full-Stack Developer Intern'}
+                  </h3>
+                  <p className="text-sm text-[#9A9CA3] mt-1">
+                    {marvedge?.company || 'Marvedge'}
+                  </p>
+                </div>
+                <p className="text-sm leading-relaxed text-[#9A9CA3]">
+                  {current.caption}
+                </p>
+                <div className="pt-2 flex flex-wrap gap-2">
+                  {['React', 'Next.js', 'WebAssembly', 'Browser Media', 'Node.js'].map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-full border border-white/10 bg-[#07080C] font-mono text-[10px] text-[#F4F4F2]"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <h4 className="text-base font-bold text-[#F2F0E9] flex items-center gap-2">
-                          <CheckCircle2 size={16} className="text-[#B9F12F]" />
-                          {item.title}
-                        </h4>
-                        <span className="px-2.5 py-0.5 rounded-md bg-[#B9F12F]/15 text-[11px] font-mono text-[#F2F0E9]">
-                          {item.metric}
-                        </span>
-                      </div>
-                      <p className="text-sm text-[#F2F0E9]/70 leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
+                      {tech}
+                    </span>
                   ))}
                 </div>
               </div>
 
-              {/* Shared / Team Contributions */}
-              <div className="lg:col-span-5 space-y-6">
-                <div className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest text-[#F2F0E9]/85">
-                  <Users size={15} className="text-[#B9F12F]" />
-                  <span>Shared &amp; Team Contributions</span>
-                </div>
-
-                <div className="space-y-4">
-                  {SHARED_CONTRIBUTIONS.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div
-                        key={item.title}
-                        className="rounded-2xl bg-[#1C253D]/40 border border-[#F2F0E9]/10 p-5"
-                      >
-                        <div className="flex items-center gap-3 mb-2">
-                          <div className="w-8 h-8 rounded-lg bg-[#B9F12F]/15 text-[#B9F12F] flex items-center justify-center">
-                            <Icon size={16} />
-                          </div>
-                          <h4 className="text-sm font-bold text-[#F2F0E9]">
-                            {item.title}
-                          </h4>
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#F2F0E9]/70 leading-relaxed">
-                          {item.description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Marvedge — Company & Product Showcase */}
-            <div className="mt-10 pt-8 border-t border-[#F2F0E9]/10">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                <div>
-                  <span className="text-xs font-mono uppercase tracking-widest text-[#B9F12F]">
-                    Marvedge — Company &amp; Product Showcase
-                  </span>
-                  <h4 className="text-lg sm:text-xl font-bold text-[#F2F0E9] mt-1">
-                    Privacy-First Browser Media &amp; Utility Suite
-                  </h4>
-                </div>
-                <a
-                  href="https://marvedge.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#B9F12F] text-[#0B3048] text-xs sm:text-sm font-bold hover:bg-[#B9F12F]/90 transition-colors shrink-0 self-start sm:self-auto"
-                >
-                  <span>Visit Marvedge Website</span>
-                  <ArrowUpRight size={16} />
-                </a>
-              </div>
-
-              <div className="grid lg:grid-cols-12 gap-8 items-center">
-                <a
-                  href="https://marvedge.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lg:col-span-7 block rounded-2xl overflow-hidden border border-[#F2F0E9]/15 hover:border-[#B9F12F]/60 transition-colors group"
-                >
-                  <img
-                    src="/assets/marvedge/marvedge-tools.png"
-                    alt="Marvedge — Browser-Native Media & Utility Tools"
-                    className="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-300"
-                    loading="lazy"
-                  />
-                </a>
-                <div className="lg:col-span-5 space-y-4">
-                  <p className="text-sm text-[#F2F0E9]/80 leading-relaxed text-justify">
-                    Marvedge delivers fast, zero-upload browser utilities powered by WebAssembly and modern Web APIs. Key tools in the suite include:
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      'MP4 to GIF',
-                      'Image Compressor',
-                      'QR Code Generator',
-                      'Video Compressor',
-                      'GIF Compressor',
-                      'Image Resizer & Cropper',
-                    ].map((tool) => (
-                      <span
-                        key={tool}
-                        className="px-3 py-1.5 rounded-lg bg-[#1C253D] border border-[#F2F0E9]/12 text-xs font-medium text-[#F2F0E9]/90"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+              {/* Reel Selector Pills */}
+              <div className="flex flex-wrap gap-2">
+                {SCREENING_REEL.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
+                      idx === activeIndex
+                        ? 'bg-[#84AFE5] text-[#07080C]'
+                        : 'bg-[#11141B] text-[#9A9CA3] border border-white/10 hover:text-[#F4F4F2]'
+                    }`}
+                  >
+                    {String(idx + 1).padStart(2, '0')}
+                  </button>
+                ))}
               </div>
             </div>
           </div>
-        </LetterPortal>
+        </div>
       </div>
+
+      {/* Lightbox Modal */}
+      {lightboxOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-[#07080C]/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label={current.title}
+        >
+          <div className="relative max-w-5xl w-full rounded-2xl overflow-hidden border border-white/15 bg-[#11141B]">
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              className="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-[#07080C]/80 text-[#F4F4F2] border border-white/15 hover:border-[#84AFE5]"
+              aria-label="Close full screen preview"
+            >
+              <X size={18} />
+            </button>
+            <img
+              src={current.image}
+              alt={current.title}
+              className="w-full max-h-[78vh] object-contain bg-[#07080C]"
+            />
+            <div className="p-5 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#84AFE5]">
+                  {current.subtitle}
+                </div>
+                <div className="font-serif text-xl text-[#FFFFFF]">{current.title}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

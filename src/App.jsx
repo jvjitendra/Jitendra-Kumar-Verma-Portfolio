@@ -1,58 +1,118 @@
-import React, { useState } from 'react';
+import { useEffect } from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import WorkExperience from './components/WorkExperience';
 import FeaturedProjects from './components/FeaturedProjects';
 import TechnicalSkills from './components/TechnicalSkills';
-import Education from './components/Education';
-import Achievements from './components/Achievements';
-import PersonalEditorial from './components/PersonalEditorial';
+import Journey from './components/Journey';
+import Recognition from './components/Recognition';
 import Footer from './components/Footer';
 import AssistantBot from './components/AssistantBot';
-import ContactModal from './components/ContactModal';
 
-export default function App() {
-  const [isContactOpen, setIsContactOpen] = useState(false);
+gsap.registerPlugin(ScrollTrigger);
 
+function CurvedTransition({ topColor, bottomColor }) {
   return (
-    <div className="min-h-screen bg-[#0B3048] text-[#F2F0E9] font-sans selection:bg-[#B9F12F]/25 selection:text-[#B9F12F]">
-      <Navbar onOpenContact={() => setIsContactOpen(true)} />
-
-      <main>
-        {/* 1. Hero: Obsidian #101B35 split editorial */}
-        <Hero onOpenContact={() => setIsContactOpen(true)} />
-
-        {/* 2. About: Warm Ivory #E9EDF5 editorial introduction */}
-        <About onOpenContact={() => setIsContactOpen(true)} />
-
-        {/* 3. Experience: Deep Slate #1A2B4C / Obsidian #101B35 Marvedge case-study */}
-        <WorkExperience />
-
-        {/* 4. Featured Projects: Alternating large showcases */}
-        <FeaturedProjects />
-
-        {/* 5. Technical Skills: Warm Ivory #E9EDF5 capability matrix */}
-        <TechnicalSkills />
-
-        {/* 6. Education: Warm Ivory #E9EDF5 editorial academic layout */}
-        <Education />
-
-        {/* 7. Achievements & Recognition */}
-        <Achievements />
-
-        {/* 8. Beyond The Code (Instagram): Untouched */}
-        <PersonalEditorial />
-      </main>
-
-      <Footer onOpenContact={() => setIsContactOpen(true)} />
-
-      <AssistantBot />
-
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-      />
+    <div
+      className="relative w-full h-[26vh] -mt-[26vh] pointer-events-none select-none overflow-hidden z-20"
+      style={{ backgroundColor: topColor === 'transparent' ? 'transparent' : undefined }}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 1440 240"
+        preserveAspectRatio="none"
+        className="w-full h-full block"
+      >
+        <path
+          d="M0,240 Q720,0 1440,240 L1440,240 L0,240 Z"
+          fill={bottomColor}
+        />
+      </svg>
     </div>
   );
 }
+
+export function App() {
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.5,
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const tick = (time) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+    };
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#07080C] text-[#F4F4F2] selection:bg-[#84AFE5]/25 selection:text-[#84AFE5]">
+      <Navbar />
+
+      <main>
+        {/* 01. HERO (#07080C) */}
+        <Hero />
+
+        {/* Transition: Hero (#07080C) -> Why Me / About (#84AFE5) */}
+        <CurvedTransition bottomColor="#84AFE5" />
+
+        {/* 02. WHY ME / THE DOOR + ABOUT (#84AFE5 -> #07080C) */}
+        <About />
+
+        {/* 03. WORK / THE STUDIO (#07080C) */}
+        <WorkExperience />
+
+        {/* Transition: Work (#07080C) -> Core Projects (#11141B) */}
+        <CurvedTransition bottomColor="#11141B" />
+
+        {/* 04. CORE PROJECTS (#11141B) */}
+        <FeaturedProjects />
+
+        {/* Transition: Core Projects (#11141B) -> Skills (#FFFFFF) */}
+        <CurvedTransition bottomColor="#FFFFFF" />
+
+        {/* 05. SKILLS (#FFFFFF) */}
+        <TechnicalSkills />
+
+        {/* Transition: Skills (#FFFFFF) -> Journey (#84AFE5) */}
+        <CurvedTransition bottomColor="#84AFE5" />
+
+        {/* 06. JOURNEY (#84AFE5) */}
+        <Journey />
+
+        {/* Transition: Journey (#84AFE5) -> Recognition (#07080C) */}
+        <CurvedTransition bottomColor="#07080C" />
+
+        {/* 07. RECOGNITION (#07080C) */}
+        <Recognition />
+      </main>
+
+      {/* 08. CONTACT (#07080C) */}
+      <Footer />
+
+      {/* Preserved AI Assistant */}
+      <AssistantBot />
+    </div>
+  );
+}
+
+export default App;

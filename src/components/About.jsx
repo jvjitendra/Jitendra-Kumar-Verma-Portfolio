@@ -1,154 +1,232 @@
-import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { LetterPortal } from './MotionPrimitives';
-import { TechLogo } from './TechIcons';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-export default function About({ onOpenContact }) {
-  const techStrip = [
-    'Python',
-    'TypeScript',
-    'JavaScript',
-    'React',
-    'FastAPI',
-    'Node.js',
-    'PostgreSQL',
-    'Docker',
-    'Git',
-  ];
+gsap.registerPlugin(ScrollTrigger);
+
+const COUNTERS = [
+  { value: 7.32, decimals: 2, label: 'CGPA' },
+  { value: 6, decimals: 0, label: 'Featured Projects' },
+  { value: 4, decimals: 0, label: 'Semesters CR' },
+  { value: 6, decimals: 0, label: 'Certifications' },
+];
+
+const ABOUT_FACTS = [
+  { label: 'Based in', value: 'Chandigarh, India' },
+  { label: 'Graduated from', value: 'Chandigarh University' },
+  { label: 'Batch', value: '2023–2026' },
+  { label: 'CGPA', value: '7.32 / 10' },
+  { label: 'Interned at', value: 'Marvedge' },
+  { label: 'Focus', value: 'Full-Stack & Browser Media' },
+];
+
+export default function About() {
+  const sectionRef = useRef(null);
+  const archRef = useRef(null);
+  const doorLeftRef = useRef(null);
+  const doorRightRef = useRef(null);
+  const counterRefs = useRef([]);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
+
+    const ctx = gsap.context(() => {
+      // Animate counters when entering Why Me
+      COUNTERS.forEach((item, idx) => {
+        const el = counterRefs.current[idx];
+        if (!el) return;
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: item.value,
+          duration: 1.4,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+            once: true,
+          },
+          onUpdate: () => {
+            el.textContent = item.decimals > 0 ? obj.val.toFixed(item.decimals) : Math.round(obj.val).toString();
+          },
+        });
+      });
+
+      // Shrink arch slightly on scroll
+      if (archRef.current) {
+        gsap.fromTo(
+          archRef.current,
+          { scale: 1.03, y: 24 },
+          {
+            scale: 1,
+            y: 0,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: archRef.current,
+              start: 'top 80%',
+              end: 'top 30%',
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      // 3D door-opening transition
+      if (doorLeftRef.current && doorRightRef.current) {
+        gsap.to(doorLeftRef.current, {
+          rotateY: -78,
+          opacity: 0.15,
+          ease: 'power2.inOut',
+          scrollTrigger: {
+            trigger: '#about',
+            start: 'top 85%',
+            end: 'top 35%',
+            scrub: 0.8,
+          },
+        });
+        gsap.to(doorRightRef.current, {
+          rotateY: 78,
+          opacity: 0.15,
+          ease: 'power2.inOut',
+          scrollTrigger: {
+            trigger: '#about',
+            start: 'top 85%',
+            end: 'top 35%',
+            scrub: 0.8,
+          },
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section id="about" className="bg-[#F2F0E9] text-[#0B3048] py-20 md:py-28 border-y border-[#0B3048]/10">
-      <div className="w-full px-[5%] lg:px-[6%]">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Editorial Heading & Tech Strip */}
-          <div className="lg:col-span-4 space-y-6">
-            <LetterPortal>
-              <span className="inline-block text-xs font-mono uppercase tracking-[0.2em] text-[#0B3048] font-semibold text-left">
-                01 / About
-              </span>
-            </LetterPortal>
+    <div ref={sectionRef} className="relative z-20">
+      {/* 02A. WHY ME / THE DOOR (#84AFE5) */}
+      <section className="relative bg-[#84AFE5] text-[#0A0B0F] pt-20 pb-28 overflow-hidden">
+        {/* Faint 4-column grid */}
+        <div
+          className="absolute inset-0 max-w-7xl mx-auto grid grid-cols-4 pointer-events-none opacity-20"
+          aria-hidden="true"
+        >
+          <div className="border-r border-[#0A0B0F]/30" />
+          <div className="border-r border-[#0A0B0F]/30" />
+          <div className="border-r border-[#0A0B0F]/30" />
+          <div />
+        </div>
 
-            <LetterPortal delay={80}>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] text-[#0B3048] text-left">
-                Beyond Writing Code
-              </h2>
-            </LetterPortal>
-
-            <LetterPortal delay={120}>
-              <p className="text-sm text-[#0B3048]/75 leading-relaxed text-justify">
-                Full-stack software engineering focused on deterministic systems, privacy-first browser utilities, and clean, verifiable architecture.
-              </p>
-            </LetterPortal>
-
-            <LetterPortal delay={160}>
-              <div className="pt-2">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#0B3048]/60 font-semibold mb-3 text-left">
-                  Core Stack
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {techStrip.map((tech) => (
-                    <span
-                      key={tech}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/80 border border-[#0B3048]/10 text-xs font-medium text-[#0B3048]"
-                    >
-                      <TechLogo name={tech} className="w-3.5 h-3.5 shrink-0" />
-                      <span>{tech}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </LetterPortal>
-
-            <LetterPortal delay={200}>
-              <button
-                onClick={onOpenContact}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B3048] border-b-2 border-[#B9F12F] pb-1 hover:text-[#0B3048]/70 transition-colors cursor-pointer"
-              >
-                <span>Connect with Jitendra</span>
-                <ArrowUpRight size={16} />
-              </button>
-            </LetterPortal>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
+          <div className="section-label text-[#0A0B0F] mb-10">
+            <span className="w-1 h-1 rounded-full bg-[#0A0B0F]" />
+            <span>02 — Why Me</span>
+            <span className="section-label-line" />
           </div>
 
-          {/* Right Column: Structured Editorial Subsections */}
-          <div className="lg:col-span-8 space-y-6">
-            <div className="grid sm:grid-cols-2 gap-6">
-              <LetterPortal>
-                <div className="editorial-panel-light rounded-2xl p-6 h-full">
-                  <h3 className="text-sm font-mono uppercase tracking-[0.14em] text-[#0B3048] font-bold mb-2.5 text-left">
-                    Who I Am
-                  </h3>
-                  <p className="text-sm text-[#0B3048]/85 leading-relaxed text-justify">
-                    I am a Computer Science &amp; Engineering graduate from Chandigarh University (2023–2026) and a Full-Stack Developer Intern at Marvedge. I care deeply about building software that is predictable under load, transparent in its behavior, and straightforward for teams to maintain.
-                  </p>
-                </div>
-              </LetterPortal>
+          {/* Huge outlined WHY */}
+          <div className="text-center select-none pointer-events-none mb-8">
+            <span className="font-serif text-[22vw] sm:text-[18vw] leading-[0.82] tracking-tighter text-outline-dark block">
+              WHY
+            </span>
+          </div>
 
-              <LetterPortal delay={80}>
-                <div className="editorial-panel-light rounded-2xl p-6 h-full">
-                  <h3 className="text-sm font-mono uppercase tracking-[0.14em] text-[#0B3048] font-bold mb-2.5 text-left">
-                    What I Work On
-                  </h3>
-                  <p className="text-sm text-[#0B3048]/85 leading-relaxed text-justify">
-                    My day-to-day work spans React and TypeScript interfaces, FastAPI and Node.js backend services, PostgreSQL data modeling, and client-side WebAssembly media engines. At Marvedge, I engineer browser-native tools that process media locally without server-side uploads.
-                  </p>
+          {/* Rounded Arch with 4 animated counters */}
+          <div
+            ref={archRef}
+            className="max-w-3xl mx-auto rounded-t-[160px] rounded-b-3xl bg-[#07080C] text-[#F4F4F2] px-8 py-14 sm:px-12 sm:py-16 shadow-[0_30px_90px_rgba(7,8,12,0.35)] border border-white/10"
+          >
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
+              {COUNTERS.map((item, idx) => (
+                <div key={item.label} className="space-y-2">
+                  <div
+                    ref={(el) => {
+                      counterRefs.current[idx] = el;
+                    }}
+                    className="font-serif text-4xl sm:text-5xl text-[#FFFFFF] tracking-tight"
+                  >
+                    {item.decimals > 0 ? item.value.toFixed(item.decimals) : item.value}
+                  </div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#84AFE5]">
+                    {item.label}
+                  </div>
                 </div>
-              </LetterPortal>
+              ))}
             </div>
 
-            <LetterPortal delay={120}>
-              <div className="editorial-panel-light rounded-2xl p-6">
-                <h3 className="text-sm font-mono uppercase tracking-[0.14em] text-[#0B3048] font-bold mb-2.5 text-left">
-                  What I Build
-                </h3>
-                <p className="text-sm text-[#0B3048]/85 leading-relaxed text-justify">
-                  Across my independent engineering work, I focus on tools with clear, verifiable outcomes:{' '}
-                  <a href="#projects" className="font-semibold text-[#0B3048] underline decoration-[#B9F12F] decoration-2 underline-offset-2 hover:text-[#0B3048]/75">
-                    DevPilot
-                  </a>
-                  , a 9-stage deterministic AI developer workspace with AST parsing and Pytest gates;{' '}
-                  <a href="#projects" className="font-semibold text-[#0B3048] underline decoration-[#B9F12F] decoration-2 underline-offset-2 hover:text-[#0B3048]/75">
-                    TaskFlow
-                  </a>
-                  , a decoupled task lifecycle platform with PostgreSQL and JWT auth;{' '}
-                  <a href="#projects" className="font-semibold text-[#0B3048] underline decoration-[#B9F12F] decoration-2 underline-offset-2 hover:text-[#0B3048]/75">
-                    Vaani AI Workspace
-                  </a>
-                  , a multi-modal thought canvas with Web Audio capture; and{' '}
-                  <a href="#projects" className="font-semibold text-[#0B3048] underline decoration-[#B9F12F] decoration-2 underline-offset-2 hover:text-[#0B3048]/75">
-                    AI-Driven ID Verification
-                  </a>
-                  , an offline 300 DPI credential synthesis engine.
-                </p>
-              </div>
-            </LetterPortal>
-
-            <div className="grid sm:grid-cols-2 gap-6">
-              <LetterPortal delay={160}>
-                <div className="editorial-panel-light rounded-2xl p-6 h-full">
-                  <h3 className="text-sm font-mono uppercase tracking-[0.14em] text-[#0B3048] font-bold mb-2.5 text-left">
-                    How I Approach Engineering
-                  </h3>
-                  <p className="text-sm text-[#0B3048]/85 leading-relaxed text-justify">
-                    I favor explicit contracts, automated verification gates, and security-by-default—from strict Content Security Policy headers and AES/Fernet credential encryption to deterministic test suites in Pytest and Vitest.
-                  </p>
-                </div>
-              </LetterPortal>
-
-              <LetterPortal delay={200}>
-                <div className="editorial-panel-light rounded-2xl p-6 h-full">
-                  <h3 className="text-sm font-mono uppercase tracking-[0.14em] text-[#0B3048] font-bold mb-2.5 text-left">
-                    What I Am Working Towards
-                  </h3>
-                  <p className="text-sm text-[#0B3048]/85 leading-relaxed text-justify">
-                    I am aiming to join a product-focused engineering team where I can contribute across the full stack, deepen my systems and distributed-architecture skills, and ship reliable software that solves real user problems.
-                  </p>
-                </div>
-              </LetterPortal>
+            <div className="mt-10 pt-6 border-t border-white/10 flex items-center justify-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#9A9CA3]">
+              <span>Scroll to open the door</span>
+              <span aria-hidden="true">↓</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* 02B. 3D DOOR + ABOUT (#07080C) */}
+      <section
+        id="about"
+        className="relative bg-[#07080C] text-[#F4F4F2] py-28 overflow-hidden"
+        style={{ perspective: '1200px' }}
+      >
+        {/* 3D Door Panels */}
+        <div
+          ref={doorLeftRef}
+          className="hidden lg:block absolute top-0 left-0 w-1/2 h-24 bg-[#84AFE5]/15 origin-left pointer-events-none"
+          aria-hidden="true"
+        />
+        <div
+          ref={doorRightRef}
+          className="hidden lg:block absolute top-0 right-0 w-1/2 h-24 bg-[#84AFE5]/15 origin-right pointer-events-none"
+          aria-hidden="true"
+        />
+
+        <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left: Arch-framed portrait */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="w-full max-w-sm aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden border border-white/15 bg-[#11141B] shadow-2xl">
+              <img
+                src="/assets/curated/hero_cu_sitting.jpg"
+                alt="Jitendra Kumar Verma at Chandigarh University"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          {/* Right: About Me + 6-fact grid */}
+          <div className="lg:col-span-7 space-y-8">
+            <div className="section-label text-[#9A9CA3]">
+              <span className="section-label-dot" />
+              <span>About me</span>
+              <span className="section-label-line" />
+            </div>
+
+            <h2 className="font-serif text-4xl sm:text-5xl text-[#FFFFFF] leading-tight">
+              Engineering systems with{' '}
+              <span className="italic font-normal text-[#84AFE5]">clarity &amp; discipline.</span>
+            </h2>
+
+            <p className="text-base sm:text-lg leading-relaxed text-[#9A9CA3]">
+              I&apos;m a Computer Science &amp; Engineering graduate from Chandigarh University
+              (2023–2026) and a Full-Stack Developer Intern at Marvedge. I focus on deterministic
+              developer tooling, AST-driven code engines, and browser-native media workflows.
+            </p>
+
+            {/* 6-fact grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-4 border-t border-white/10">
+              {ABOUT_FACTS.map((fact) => (
+                <div key={fact.label} className="space-y-1">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#84AFE5]">
+                    {fact.label}
+                  </div>
+                  <div className="text-sm sm:text-base font-medium text-[#F4F4F2]">
+                    {fact.value}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
