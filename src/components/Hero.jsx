@@ -166,7 +166,7 @@ export default function Hero() {
           </p>
 
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] leading-[1.02] tracking-tight text-[#FFFFFF]">
-            Full-Stack &amp;
+            Full-Stack Developer &amp;
             <br />
             <span className="italic font-normal text-[#84AFE5]">Software Engineer</span>
           </h1>

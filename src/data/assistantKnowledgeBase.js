@@ -20,7 +20,62 @@ export const KNOWLEDGE_BASE = {
     name: 'Jitendra Kumar Verma',
     role: 'Full-Stack Developer Intern @ Marvedge | Software Engineer',
     university: 'Chandigarh University',
-    degree: 'B.E. in Computer Science & Engineering (CSE)',
+    degree: 'B.E. in Computer Science & Engineering (CSE — LEET)',
+    languagesSpoken: ['Hindi', 'English', 'Punjabi', 'Odia', 'Bengali'],
+    education: [
+      {
+        level: 'B.E. in Computer Science & Engineering (LEET)',
+        institution: 'Chandigarh University',
+        score: '7.32 / 10 CGPA',
+        highlights: '4-semester Class Representative (CR), Top 10, Zero Backlogs',
+      },
+      {
+        level: 'Diploma in AIET',
+        institution: 'Diploma Engineering',
+        score: '71.81%',
+        highlights: '6-semester Class Representative (CR), Top 5',
+      },
+      {
+        level: 'Class X',
+        institution: 'Secondary School',
+        score: '8.2 / 10',
+        highlights: 'Gandhi House Captain & Head, Top 5',
+      },
+    ],
+    certifications: [
+      'Cloud Computing (Elite) — NPTEL • IIT Kharagpur',
+      'Foundation of Cloud IoT & Edge Machine Learning (Elite) — NPTEL • IIT Kanpur',
+      'Internet of Things: Design Concepts and Use Cases — NITTTR Chandigarh • SWAYAM',
+      'Databases & SQL for Data Science with Python (Honours) — Coursera',
+      'Introduction to Databases — Meta • Coursera',
+      'Programming for Everybody (Python) — University of Michigan • Coursera',
+    ],
+    projects: [
+      {
+        title: 'DevPilot',
+        detail: 'Deterministic AST-driven code & developer workflow engine.',
+      },
+      {
+        title: 'Vaani AI Workspace',
+        detail: 'Voice-first AI workspace for real-time transcription, synthesis, and task execution.',
+      },
+      {
+        title: 'TaskFlow',
+        detail: 'Full-stack task and workflow management platform.',
+      },
+      {
+        title: 'Flipkart Sales Intelligence Dashboard',
+        detail: 'Interactive analytics dashboard for e-commerce sales intelligence.',
+      },
+      {
+        title: 'AI-Driven ID Verification & Card Synthesis',
+        detail: 'Automated ID verification and synthetic card generation pipeline.',
+      },
+      {
+        title: 'Student Attendance & User Management REST API',
+        detail: 'Scalable REST API with authentication, role-based access, and attendance tracking.',
+      },
+    ],
     skills: {
       languages: ['Python', 'TypeScript', 'JavaScript', 'SQL'],
       frontend: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'HTML5 Video', 'Canvas APIs'],
@@ -205,23 +260,86 @@ export function generateEngineeringResponse(query, history = []) {
         '### Verified Technical Stack',
         `- **Languages**: ${skills.languages.join(', ')}`,
         `- **Frontend & Media APIs**: ${skills.frontend.join(', ')}`,
-        `- **Backend & Concurrency**: ${skills.backendAndRuntime.join(', ')}`,
-        `- **Testing & Tooling**: ${skills.testingAndTooling.join(', ')}`,
+        `- **Backend & APIs**: ${skills.backendAndApis.join(', ')}`,
+        `- **Testing & Security**: ${skills.testingAndSecurity.join(', ')}`,
+        `- **Spoken Languages**: ${KNOWLEDGE_BASE.profile.languagesSpoken.join(', ')}`,
       ].join('\n'),
       followUps: ['Summarize Marvedge internship', 'QA & testing approach', 'Academic background'],
     };
   }
 
+  // Projects
+  if (
+    q.includes('project') ||
+    q.includes('devpilot') ||
+    q.includes('vaani') ||
+    q.includes('taskflow') ||
+    q.includes('flipkart') ||
+    q.includes('verification') ||
+    q.includes('attendance')
+  ) {
+    const projectLines = KNOWLEDGE_BASE.profile.projects.map(
+      (p) => `- **${p.title}**: ${p.detail}`
+    );
+    return {
+      text: ['### Featured Projects (6)', ...projectLines].join('\n'),
+      followUps: ['Summarize Marvedge internship', 'Core tech stack & skills', 'Education & certifications'],
+    };
+  }
+
+  // Certifications
+  if (
+    q.includes('certif') ||
+    q.includes('nptel') ||
+    q.includes('coursera') ||
+    q.includes('swayam') ||
+    q.includes('kharagpur') ||
+    q.includes('kanpur') ||
+    q.includes('meta')
+  ) {
+    const certLines = KNOWLEDGE_BASE.profile.certifications.map((c) => `- ${c}`);
+    return {
+      text: ['### Verified Certifications (6)', ...certLines].join('\n'),
+      followUps: ['Academic background', 'Featured projects', 'Core tech stack & skills'],
+    };
+  }
+
+  // Spoken Languages
+  if (q.includes('language') || q.includes('hindi') || q.includes('punjabi') || q.includes('odia') || q.includes('bengali')) {
+    return {
+      text: [
+        '### Languages',
+        `- **Spoken Languages**: ${KNOWLEDGE_BASE.profile.languagesSpoken.join(', ')}`,
+        `- **Programming Languages**: ${KNOWLEDGE_BASE.profile.skills.languages.join(', ')}`,
+      ].join('\n'),
+      followUps: ['Academic background', 'Core tech stack & skills'],
+    };
+  }
+
   // Education / Personal
-  if (q.includes('education') || q.includes('university') || q.includes('chandigarh') || q.includes('cse') || q.includes('who is')) {
+  if (
+    q.includes('education') ||
+    q.includes('university') ||
+    q.includes('chandigarh') ||
+    q.includes('cse') ||
+    q.includes('diploma') ||
+    q.includes('aiet') ||
+    q.includes('cgpa') ||
+    q.includes('class x') ||
+    q.includes('who is')
+  ) {
+    const eduLines = KNOWLEDGE_BASE.profile.education.map(
+      (e) => `- **${e.level}** (${e.institution}): **${e.score}** — ${e.highlights}`
+    );
     return {
       text: [
         '### Personal & Academic Profile',
         `- **Name**: ${KNOWLEDGE_BASE.profile.name}`,
-        `- **Education**: ${KNOWLEDGE_BASE.profile.degree} at **${KNOWLEDGE_BASE.profile.university}**`,
         `- **Current Role**: ${KNOWLEDGE_BASE.profile.role}`,
+        ...eduLines,
+        `- **Languages**: ${KNOWLEDGE_BASE.profile.languagesSpoken.join(', ')}`,
       ].join('\n'),
-      followUps: ['Core tech stack & skills', 'Summarize Marvedge internship'],
+      followUps: ['Verified Certifications', 'Core tech stack & skills', 'Summarize Marvedge internship'],
     };
   }
 
