@@ -29,7 +29,7 @@ export const DETAILED_PROJECTS = [
     repoUrl: "https://github.com/jvjitendra/DevPilot",
     liveUrl: "https://dev-pilot-ten.vercel.app",
     featuredImage: "/assets/projects/devpilot.png",
-    overview: "DevPilot replaces unguided, hallucination-prone code generation with a bounded 9-stage deterministic pipeline. It analyzes local repository AST trees, builds structured modification plans, runs isolated Pytest verification gates, and enforces human-in-the-loop review before any code touches the repository.",
+    overview: "I built DevPilot to replace unguided, hallucination-prone code generation with a bounded 9-stage deterministic pipeline. It analyzes local repository AST trees, builds structured modification plans, runs isolated Pytest verification gates, and enforces human-in-the-loop review before any code touches the repository.",
     problem: "Conventional AI coding assistants frequently hallucinate project directories, introduce breaking syntax regressions, and exfiltrate entire source repositories over public network connections without developer safety controls.",
     architecture: "Dual-tier design: React/TypeScript client-side control hub interacting with a local FastAPI backend orchestration engine. Employs a 9-stage deterministic generation pipeline: AST context extraction → symbol table analysis → diff planning → sandboxed patch generation → Pytest harness validation → human approval gate.",
     highlights: [
@@ -50,7 +50,7 @@ export const DETAILED_PROJECTS = [
     repoUrl: "https://github.com/jvjitendra/vaani-ai-workspace",
     liveUrl: "https://vaani-ai-workspace-frontend.vercel.app/",
     featuredImage: "/assets/projects/vaani.png",
-    overview: "Vaani is a celestial-themed workspace engineered for high-focus cognitive work, multi-model querying, voice interaction, and structured problem synthesis without notification friction.",
+    overview: "I developed Vaani, a celestial-themed workspace engineered for high-focus cognitive work, multi-model querying, voice interaction, and structured problem synthesis without notification friction.",
     problem: "Most AI interfaces are cluttered, high-anxiety chat streams filled with repetitive clutter, rigid linear threads, and harsh visual contrast that interrupt focused thought.",
     architecture: "React and Vite architecture featuring ambient canvas layers, dynamic prompt orchestration (Plan, Learn, Build, Research), real-time Web Audio API capture, and streaming token rendering.",
     highlights: [
@@ -71,7 +71,7 @@ export const DETAILED_PROJECTS = [
     repoUrl: "https://github.com/jvjitendra/task-manager",
     liveUrl: "https://task-manager-frontend-tau-lemon.vercel.app",
     featuredImage: "/assets/projects/taskflow.png",
-    overview: "A task management system engineered for clarity, state persistence, and streamlined workflow execution. Features server-side hashed authentication, organized priority lanes, and fluid state management.",
+    overview: "I built TaskFlow, a task management system engineered for clarity, state persistence, and streamlined workflow execution. It features server-side hashed authentication, organized priority lanes, and fluid state management.",
     problem: "Personal task tools often become bloated with over-engineered team settings, resulting in slow load times, complex interfaces, and poor mobile usability.",
     architecture: "Decoupled architecture: RESTful backend service with JWT authentication, robust password hashing, relational task status mappings, coupled with a responsive frontend featuring optimistic UI updates.",
     highlights: [
@@ -92,7 +92,7 @@ export const DETAILED_PROJECTS = [
     repoUrl: null,
     liveUrl: null,
     featuredImage: "/assets/projects/flipkart_analytics.jpg",
-    overview: "A comprehensive business intelligence dashboard modeling Flipkart e-commerce transactional data. Built to extract actionable insights into category-level profit margins, customer return behaviors, regional demand spikes, and sales velocity.",
+    overview: "I built a comprehensive business intelligence dashboard modeling Flipkart e-commerce transactional data to extract actionable insights into category-level profit margins, customer return behaviors, regional demand spikes, and sales velocity.",
     problem: "Raw multi-table retail logs are unwieldy, containing inconsistent schemas, missing fulfillment markers, and fragmented buyer demographics that conceal loss-making product categories.",
     architecture: "Multi-stage Power Query ETL pipeline → Star schema data model with custom DAX measures for Year-over-Year (YoY) growth, customer churn rates, discount elasticity, and fulfillment efficiency KPIs.",
     highlights: [
@@ -113,7 +113,7 @@ export const DETAILED_PROJECTS = [
     repoUrl: null,
     liveUrl: null,
     featuredImage: "/assets/projects/id_verification_cover.svg",
-    overview: "An automated identity management and credential synthesis engine built in Python. Generates standardized institutional identity cards with dynamic graphical layout rendering and embedded high-density QR verification codes containing tamper-resistant checksum metadata.",
+    overview: "I developed an automated identity management and credential synthesis engine in Python. It generates standardized institutional identity cards with dynamic graphical layout rendering and embedded high-density QR verification codes containing tamper-resistant checksum metadata.",
     problem: "Manual identity card generation is prone to visual inconsistencies, data entry errors, and lacks fast physical-to-digital authentication mechanisms for security checkpoints.",
     architecture: "Pipeline: User profile ingestion & strict regex validation → Pillow (PIL) 300 DPI graphical rendering engine → dynamic QR code encoder with pipe-delimited payload → automated BMP serialization and verification parser.",
     highlights: [
@@ -134,7 +134,7 @@ export const DETAILED_PROJECTS = [
     repoUrl: null,
     liveUrl: null,
     featuredImage: "/assets/projects/user_mgmt_api.jpg",
-    overview: "A robust backend service engineered for user authentication, student attendance tracking, hierarchical role-based access control (RBAC), and session auditing. Built with strict validation schemas and database transaction safety.",
+    overview: "I engineered a robust backend service for user authentication, student attendance tracking, hierarchical role-based access control (RBAC), and session auditing, with strict validation schemas and database transaction safety.",
     problem: "Academic management backends frequently suffer from concurrency race conditions during attendance bursts, unvalidated request bodies, SQL injection vulnerabilities, and proper password salting.",
     architecture: "Layered backend architecture: Controller Layer → Service Business Logic → DAO Data Access → Database Engine. Implements Argon2 / bcrypt hashing, attendance lifecycle endpoints, and structured OpenAPI / Swagger documentation.",
     highlights: [
@@ -200,7 +200,7 @@ export const EDUCATION_LIST = [
     period: "2023 — 2026",
     grade: "CGPA: 7.32 / 10",
     leadershipRole: "Class Representative (CR) • 4 Consecutive Semesters",
-    highlights: "Secured direct 2nd-year admission (Semester 3) as a Lateral Entry (LEET) engineering student following diploma merit. Balanced advanced computer science coursework with active student stewardship, serving as elected Class Representative (CR) across 4 consecutive semesters (Semesters 3, 4, 5 & 6) while ranking in Top 10 in university examinations in every semester.",
+    highlights: "I secured direct 2nd-year admission (Semester 3) as a Lateral Entry (LEET) engineering student following my diploma merit. I balanced advanced computer science coursework with active student stewardship, serving as elected Class Representative (CR) across 4 consecutive semesters (Semesters 3, 4, 5 & 6) while ranking in the Top 10 in university examinations in every semester.",
     points: [
       "Elected Class Representative (CR) continuously across 4 consecutive semesters (Semesters 3, 4, 5 & 6), driving student-faculty coordination, lab allocations, and deadline enforcement",
       "Secured direct 2nd-year entry via Lateral Entry (LEET), completing 4-year degree requirements in 3 academic years with zero backlogs",
@@ -217,7 +217,7 @@ export const EDUCATION_LIST = [
     period: "Completed in 2023",
     grade: "Score: 71.81%",
     leadershipRole: "Class Representative (CR) • All 3 Years",
-    highlights: "Served as the elected Class Representative (CR) across all 3 years for my section. Managed student-faculty coordination, departmental laboratory sessions, and major college events with high commendation from the Principal and Department HOD.",
+    highlights: "I served as the elected Class Representative (CR) across all 3 years for my section. I managed student-faculty coordination, departmental laboratory sessions, and major college events with high commendation from the Principal and Department HOD.",
     points: [
       "Elected Class Representative (CR) across all 3 academic years (6 semesters) for my section, coordinating schedules, assignments, and faculty communication",
       "Ranked in Top 5 students across the entire engineering cohort (Score: 71.81%) with consistent academic standing",
@@ -234,7 +234,7 @@ export const EDUCATION_LIST = [
     period: "CBSE Board",
     grade: "CGPA: 8.2 / 10",
     leadershipRole: "Gandhi House Captain & Head",
-    highlights: "Enrolled in Class 4 and maintained continuous academic excellence and leadership through Class 10. Selected as Gandhi House Captain to head student council activities and lead inter-house competitions.",
+    highlights: "I enrolled in Class 4 and maintained continuous academic excellence and leadership through Class 10. I was selected as Gandhi House Captain to head student council activities and lead inter-house competitions.",
     points: [
       "Appointed Gandhi House Captain & Head: led student body council, organized annual sports, cultural fests, and inter-house debates",
       "Maintained Top 5 academic standing consecutively from Class 6 through Class 10",
@@ -340,14 +340,14 @@ export const WORK_EXPERIENCE = [
     endDate: "Present",
     location: "Remote / India",
     summary:
-      "Engineering browser-first media processing utilities, shared video infrastructure, and security-hardened web workflows with a focus on client-side performance, deterministic validation, and strict Content Security Policy compliance.",
+      "I'm engineering browser-first media processing utilities, shared video infrastructure, and security-hardened web workflows with a focus on client-side performance, deterministic validation, and strict Content Security Policy compliance.",
     workAreas: [
       {
         id: "mp4-to-gif",
         title: "MP4 to GIF",
         ownership: "Individual Contribution",
         description:
-          "Built the end-to-end video conversion workflow featuring trimming, output width/frame-rate/color-count controls, live preview, duration limits, worker-based encoding, and input/output validation.",
+          "I built the end-to-end video conversion workflow featuring trimming, output width/frame-rate/color-count controls, live preview, duration limits, worker-based encoding, and input/output validation.",
         tags: ["Web Workers", "Video Trimming", "Canvas/GIF", "Validation"]
       },
       {
@@ -355,7 +355,7 @@ export const WORK_EXPERIENCE = [
         title: "GIF Compressor",
         ownership: "Individual Contribution",
         description:
-          "Implemented GIF compression and file-size optimization workflows with output validation and responsive UX. In a verified sample test, reduced a sample GIF from ~450.4 KB to 61.2 KB (~86% smaller).",
+          "I implemented GIF compression and file-size optimization workflows with output validation and responsive UX. In a verified sample test, I reduced a sample GIF from ~450.4 KB to 61.2 KB (~86% smaller).",
         tags: ["Compression", "Optimization", "Output Validation", "UX"]
       },
       {
@@ -363,7 +363,7 @@ export const WORK_EXPERIENCE = [
         title: "Favicon Generator",
         ownership: "Individual Contribution",
         description:
-          "Developed image cropping, multi-resolution icon-size generation, favicon output handling, cross-size visual consistency checks, and streamlined user-facing controls.",
+          "I developed image cropping, multi-resolution icon-size generation, favicon output handling, cross-size visual consistency checks, and streamlined user-facing controls.",
         tags: ["Image Cropping", "Multi-Size Icons", "Cross-Size Consistency"]
       },
       {
@@ -371,7 +371,7 @@ export const WORK_EXPERIENCE = [
         title: "Shared Video Core",
         ownership: "Shared / Team Contribution",
         description:
-          "Contributed to the reusable video-processing architecture, probe/processing utilities, cross-tool integration support, technical documentation, and unit/integration validation.",
+          "I contributed to the reusable video-processing architecture, probe/processing utilities, cross-tool integration support, technical documentation, and unit/integration validation.",
         tags: ["Shared Architecture", "Probe Utilities", "Documentation", "Testing"]
       },
       {
@@ -379,7 +379,7 @@ export const WORK_EXPERIENCE = [
         title: "QA & Engineering",
         ownership: "Shared / Team Contribution",
         description:
-          "Executed TypeScript typechecks, Vitest (JSDOM & Node suites), production build verification, browser smoke testing, and systematic debugging across Marvedge project releases.",
+          "I executed TypeScript typechecks, Vitest (JSDOM & Node suites), production build verification, browser smoke testing, and systematic debugging across Marvedge project releases.",
         tags: ["TypeScript", "Vitest", "JSDOM & Node", "Smoke Testing"]
       },
       {
@@ -387,7 +387,7 @@ export const WORK_EXPERIENCE = [
         title: "Security & Privacy",
         ownership: "Shared / Team Contribution",
         description:
-          "Implemented and verified per-request CSP nonce handling, strict-dynamic policy, security header validation, worker/media CSP rules, analytics privacy/consent, and browser CSP checks.",
+          "I implemented and verified per-request CSP nonce handling, strict-dynamic policy, security header validation, worker/media CSP rules, analytics privacy/consent, and browser CSP checks.",
         tags: ["CSP Nonce", "strict-dynamic", "Security Headers", "Privacy"]
       },
       {
@@ -395,7 +395,7 @@ export const WORK_EXPERIENCE = [
         title: "Collaboration & Git Workflow",
         ownership: "Shared / Team Contribution",
         description:
-          "Maintained clean repository hygiene through repo inspection, branch/commit verification, PR integration validation, merge conflict inspection, and team code reviews.",
+          "I maintained clean repository hygiene through repo inspection, branch/commit verification, PR integration validation, merge conflict inspection, and team code reviews.",
         tags: ["Git Workflow", "PR Validation", "Code Review"]
       }
     ]

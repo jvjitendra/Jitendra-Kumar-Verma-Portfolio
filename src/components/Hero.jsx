@@ -171,7 +171,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-sm sm:text-base leading-relaxed text-[#9A9CA3] max-w-xl">
-            Computer Science &amp; Engineering graduate (2023–2026) and Full-Stack Developer Intern at Marvedge, building deterministic AI developer tools, scalable APIs, and privacy-first browser utilities.
+            I&apos;m Jitendra Kumar Verma, a Computer Science &amp; Engineering graduate from Chandigarh University and a Full-Stack Developer Intern at Marvedge. I build modern web applications, scalable backend APIs, browser-native media processing tools and AI-powered workflows. My work focuses on clean architecture, reliable engineering, performance, testing and practical problem-solving.
           </p>
 
           <div className="flex flex-wrap items-center gap-5 pt-2">

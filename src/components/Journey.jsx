@@ -5,7 +5,7 @@ const [cu, diploma, school] = EDUCATION_LIST;
 
 const MILESTONES = [
   {
-    year: '2020',
+    label: 'MILESTONE 01 — EDUCATION',
     degree: school.degree,
     school: school.school,
     location: school.location,
@@ -16,7 +16,7 @@ const MILESTONES = [
     points: school.points,
   },
   {
-    year: '2023',
+    label: 'MILESTONE 02 — DIPLOMA',
     degree: diploma.degree,
     school: diploma.school,
     location: diploma.location,
@@ -27,7 +27,7 @@ const MILESTONES = [
     points: diploma.points,
   },
   {
-    year: '2026',
+    label: 'MILESTONE 03 — GRADUATION',
     degree: cu.degree,
     school: cu.school,
     location: cu.location,
@@ -38,7 +38,7 @@ const MILESTONES = [
     points: cu.points,
   },
   {
-    year: '2026+',
+    label: 'MILESTONE 04 — MARVEDGE EXPERIENCE',
     degree: 'Full-Stack Developer Intern',
     school: 'Marvedge',
     location: 'Remote / India',
@@ -46,12 +46,12 @@ const MILESTONES = [
     grade: 'Browser Media & WebAssembly',
     leadershipRole: 'Core Engineering Intern',
     highlights:
-      'Shipping client-side WebAssembly media tools, React/Next.js interfaces, and high-throughput web utilities for browser-native video and audio processing.',
+      "I'm working as a Full-Stack Developer Intern at Marvedge, shipping client-side WebAssembly media tools, React/Next.js interfaces, and high-throughput web utilities for browser-native video and audio processing.",
     points: [
-      'Engineered client-side WebAssembly media pipelines for zero-server-latency browser processing',
-      'Built responsive React and Next.js interfaces with strict performance budgets',
-      'Optimized high-throughput web utilities and worker-thread execution',
-      'Collaborated across product and engineering to ship production media features',
+      'I engineered client-side WebAssembly media pipelines for zero-server-latency browser processing',
+      'I built responsive React and Next.js interfaces with strict performance budgets',
+      'I optimized high-throughput web utilities and worker-thread execution',
+      'I collaborated across product and engineering to ship production media features',
     ],
   },
 ];
@@ -170,20 +170,20 @@ export default function Journey() {
               </div>
             </div>
 
-            {/* Year Ticks */}
-            <div className="flex items-center gap-3 mt-6">
+            {/* Milestone Navigation */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 mt-6">
               {MILESTONES.map((item, idx) => (
                 <button
-                  key={item.year}
+                  key={item.label}
                   type="button"
                   onClick={() => handleSelectMilestone(idx)}
-                  className={`px-3.5 py-1.5 rounded-full font-mono text-xs transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.12em] transition-all ${
                     idx === activeIdx
                       ? 'bg-[#0A0B0F] text-[#FFFFFF]'
                       : 'bg-white/30 text-[#0A0B0F] hover:bg-white/60'
                   }`}
                 >
-                  {item.year}
+                  {item.label}
                 </button>
               ))}
             </div>

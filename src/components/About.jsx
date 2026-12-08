@@ -261,9 +261,9 @@ export default function About() {
                   B.E. CSE Graduate &amp; Builder
                 </h3>
                 <p className="text-sm leading-relaxed text-[#525660]">
-                  Computer Science &amp; Engineering graduate from Chandigarh University (2023–2026)
-                  with 4 semesters of Class Representative leadership and a focus on clean,
-                  dependable software.
+                  I&apos;m a Computer Science &amp; Engineering graduate from Chandigarh University
+                  (2023–2026), with a 7.32/10 CGPA. I served as Class Representative for four
+                  semesters and completed my Diploma at AIET with 71.81%.
                 </p>
               </div>
             </div>
@@ -278,9 +278,9 @@ export default function About() {
                   Full-Stack &amp; Browser Media
                 </h3>
                 <p className="text-sm leading-relaxed text-[#525660]">
-                  Building client-side WebAssembly media pipelines, responsive React/Next.js
-                  interfaces, and type-safe backend APIs as a Full-Stack Developer Intern at
-                  Marvedge.
+                  I&apos;m currently working as a Full-Stack Developer Intern at Marvedge, where I
+                  contribute to browser-native media tools, React/Next.js interfaces, shared
+                  video-core development, testing and web security.
                 </p>
               </div>
             </div>
@@ -295,8 +295,9 @@ export default function About() {
                   Deterministic Systems
                 </h3>
                 <p className="text-sm leading-relaxed text-[#525660]">
-                  AST-driven developer tooling, multi-tenant task engines, voice AI workspaces, and
-                  computer-vision verification pipelines.
+                  I build practical software systems, including developer tools, task-management
+                  workflows, AI-powered workspaces and computer-vision-based verification
+                  applications.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 pt-2 border-t border-[#07080C]/10">
@@ -322,8 +323,8 @@ export default function About() {
                   Verify, Don&apos;t Guess
                 </h3>
                 <p className="text-sm leading-relaxed text-[#525660]">
-                  Every system is backed by automated test suites, strict TypeScript/Python typing,
-                  measurable performance budgets, and reproducible builds before it ships.
+                  I believe in verifying instead of guessing. I focus on typed code, automated
+                  testing, reproducible builds, performance and reliable software architecture.
                 </p>
               </div>
             </div>
@@ -338,8 +339,9 @@ export default function About() {
                   High-Reliability Product Engineering
                 </h3>
                 <p className="text-sm leading-relaxed text-[#525660]">
-                  Joining a product-minded engineering team to ship resilient full-stack platforms,
-                  developer tools, and low-latency web applications at scale.
+                  I&apos;m working towards becoming a stronger product engineer, building reliable
+                  full-stack systems and taking greater ownership of end-to-end software
+                  development.
                 </p>
               </div>
             </div>
