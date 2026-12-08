@@ -153,7 +153,7 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         {/* Left Column */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-7 space-y-6">
           <div className="section-label text-[#9A9CA3]">
             <span className="section-label-dot" />
             <span>01 — Introduction</span>
@@ -170,7 +170,11 @@ export default function Hero() {
             <span className="italic font-normal text-[#84AFE5]">Software Engineer</span>
           </h1>
 
-          <div className="pt-2">
+          <p className="text-sm sm:text-base leading-relaxed text-[#9A9CA3] max-w-xl">
+            Computer Science &amp; Engineering graduate (2023–2026) and Full-Stack Developer Intern at Marvedge, building deterministic AI developer tools, scalable APIs, and privacy-first browser utilities.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-5 pt-2">
             <a
               href="#work"
               className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFFFFF] text-[#07080C] font-mono text-xs uppercase tracking-[0.16em] hover:bg-[#84AFE5] hover:text-[#07080C] transition-colors"
@@ -178,12 +182,15 @@ export default function Hero() {
               <span>See my work</span>
               <span aria-hidden="true">↓</span>
             </a>
+            <p className="font-script text-4xl text-[#F4F4F2]/90 leading-none">
+              Jitendra Kumar Verma
+            </p>
           </div>
         </div>
 
-        {/* Center Portrait */}
-        <div className="lg:col-span-4 flex justify-center">
-          <div className="relative w-64 sm:w-72 aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border border-white/15 bg-[#11141B] shadow-[0_30px_80px_rgba(0,0,0,0.7)]">
+        {/* Right Portrait */}
+        <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          <div className="relative w-64 sm:w-80 lg:w-[380px] aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border border-white/15 bg-[#11141B] shadow-[0_30px_80px_rgba(0,0,0,0.7)]">
             <img
               src="/assets/dp_picture.jpeg"
               alt="Jitendra Kumar Verma"
@@ -194,17 +201,6 @@ export default function Hero() {
               aria-hidden="true"
             />
           </div>
-        </div>
-
-        {/* Bottom-Right Statement + Script Signature */}
-        <div className="lg:col-span-3 lg:self-end space-y-4">
-          <p className="text-sm sm:text-base leading-relaxed text-[#9A9CA3]">
-            I build deterministic developer tools, scalable backend APIs, and calm browser-native
-            products that hold up under real-world traffic.
-          </p>
-          <p className="font-script text-4xl text-[#F4F4F2]/90 leading-none pt-1">
-            Jitendra Verma
-          </p>
         </div>
       </div>
     </section>
