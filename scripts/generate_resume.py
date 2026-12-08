@@ -43,7 +43,7 @@ RESUME_DATA = {
         "githubLabel": "GitHub",
         "githubUrl": "https://github.com/jvjitendra",
         "portfolioLabel": "Portfolio",
-        "portfolioUrl": "https://jvjitendra.vercel.app",
+        "portfolioUrl": "https://jitendra-kumar-verma-portfolio.vercel.app/",
         "location": "Chandigarh, India",
     },
     "summary": (
@@ -129,7 +129,7 @@ RESUME_DATA = {
         "<b>Introduction to Databases</b> — Meta, Coursera",
         "<b>Programming for Everybody (Python)</b> — University of Michigan, Coursera",
     ],
-    "languages": "Hindi (Native), English (Fluent), Odia (Conversational), Bengali (Understands)",
+    "languages": "Hindi (Native), English (Fluent), Punjabi (Conversational), Odia (Conversational), Bengali (Understands)",
     "interests": "Travelling, Music, Reading, Adventure activities, Cooking",
 }
 
