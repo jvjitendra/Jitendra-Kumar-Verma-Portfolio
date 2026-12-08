@@ -1,0 +1,45 @@
+JITENDRA KUMAR VERMA
+Full-Stack Developer | Software Engineer
++91-9113123082  |  jvjitendra.work@gmail.com  |  linkedin.com/in/jvjitendra  |  github.com/jvjitendra
+================================================================================
+
+PROFESSIONAL SUMMARY
+Computer Science & Engineering graduate (2023–2026) and Full-Stack Developer Intern at Marvedge with hands-on experience in backend APIs, deterministic developer tools, and full-stack web applications. Proficient in Python, TypeScript, JavaScript, FastAPI, Flask, React, and SQL.
+
+TECHNICAL SKILLS
+- Languages: Python, TypeScript, JavaScript, Java, C++, SQL
+- Backend & APIs: FastAPI, Flask, Node.js, Express, REST APIs, SQLAlchemy, Pydantic
+- Frontend: React, Vite, Tailwind CSS, HTML5, CSS3, Web Workers, Canvas API
+- Databases & AI: PostgreSQL, MySQL, SQLite, Google Gemini API, Groq API
+- Testing & Tools: Pytest, Vitest, Docker, Git, GitHub, Postman, CSP Security
+
+EXPERIENCE
+Full-Stack Developer Intern — Marvedge (November 2026 – Present)
+  * Engineered browser-based media processing tools (MP4 to GIF, GIF Compressor, Favicon Generator) with WebAssembly and Canvas APIs.
+  * Implemented strict Content Security Policy (CSP) nonce & strict-dynamic headers and automated Vitest (JSDOM & Node) suites.
+  * Collaborated across frontend and backend pipelines to deliver responsive, privacy-first client-side workflows.
+
+SELECTED PROJECTS
+DevPilot — AI Software Engineering Assistant | Python, FastAPI, React, TypeScript, SQLAlchemy, Gemini API, Pytest
+  * Built a deterministic AI developer workspace that scans GitHub repositories, analyzes issues via Gemini/Groq, and previews safe code changes with targeted tests.
+TaskFlow — Task Management Application | Python, Flask, React, PostgreSQL, SQLite, JWT, Docker, Pytest
+  * Developed a full-stack task management platform with Flask REST APIs, JWT authentication, priority filtering, and status tracking.
+Vaani AI Workspace — AI Chat Application | React, JavaScript, Tailwind CSS, Web Audio API, Gemini API, Vite
+  * Created a responsive AI chat interface with real-time streaming, voice input via Web Audio API, and file-aware queries.
+Student Attendance & User Management REST API | Python, MySQL, RBAC
+  * Engineered a database-driven attendance and user management service with granular RBAC and automated daily summary reports.
+
+EDUCATION
+- B.E. in Computer Science & Engineering (LEET) — Chandigarh University, Gharuan, Punjab (2023–2026) | CGPA: 7.32/10
+- Diploma in Engineering — Aryan Institute of Engineering & Technology, Bhubaneswar (2023) | 71.81%
+- Class X (CBSE) — Bharat Singh Public School, Bokaro, Jharkhand | CGPA: 8.2/10
+
+CERTIFICATIONS
+- Cloud Computing (Elite) — NPTEL, IIT Kharagpur
+- Foundation of Cloud IoT & Edge Machine Learning (Elite) — NPTEL, IIT Kanpur
+- Internet of Things: Design Concepts and Use Cases — NITTTR Chandigarh / SWAYAM
+- Databases & SQL for Data Science with Python (Honours) — Coursera
+- Introduction to Databases — Meta, Coursera  |  Programming for Everybody (Python) — UMich, Coursera
+
+LANGUAGES & INTERESTS
+Languages: Hindi (Native), English (Fluent), Odia (Conversational), Bengali (Understands)  |  Interests: Travel, Music, Adventure, Cooking

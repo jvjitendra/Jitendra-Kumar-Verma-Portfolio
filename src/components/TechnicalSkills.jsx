@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { SKILL_GROUPS } from '../data/portfolioData';
+import TechLogo from './TechIcons';
 
 const ALL_SKILLS = SKILL_GROUPS.flatMap((group) => group.items || group.skills || []).filter(Boolean);
 
@@ -242,14 +243,15 @@ export default function TechnicalSkills() {
               return (
                 <span
                   key={skill}
-                  className="px-4 py-2 rounded-full font-mono text-xs"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-mono text-xs"
                   style={{
                     backgroundColor: tone.bg,
                     color: tone.text,
                     border: `1px solid ${tone.border}`,
                   }}
                 >
-                  {skill}
+                  <TechLogo name={skill} className="w-3.5 h-3.5 shrink-0" />
+                  <span>{skill}</span>
                 </span>
               );
             })}
@@ -268,7 +270,7 @@ export default function TechnicalSkills() {
                   ref={(el) => {
                     ballRefs.current[idx] = el;
                   }}
-                  className="absolute top-0 left-0 rounded-full flex items-center justify-center text-center px-2 font-mono text-[11px] font-medium leading-tight shadow-sm will-change-transform"
+                  className="absolute top-0 left-0 rounded-full flex flex-col items-center justify-center gap-1 text-center px-2 font-mono text-[11px] font-medium leading-tight shadow-sm will-change-transform"
                   style={{
                     width: `${size}px`,
                     height: `${size}px`,
@@ -277,7 +279,8 @@ export default function TechnicalSkills() {
                     border: `1px solid ${tone.border}`,
                   }}
                 >
-                  {skill}
+                  <TechLogo name={skill} className="w-3.5 h-3.5 shrink-0" />
+                  <span>{skill}</span>
                 </div>
               );
             })}

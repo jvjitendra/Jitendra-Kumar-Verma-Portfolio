@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { WORK_EXPERIENCE, DETAILED_PROJECTS } from '../data/portfolioData';
 
 const SCREENING_REEL = [
@@ -144,11 +144,22 @@ export default function WorkExperience() {
                 </div>
                 <div>
                   <h3 className="font-serif text-2xl text-[#FFFFFF]">
-                    {marvedge?.role || 'Full-Stack Developer Intern'}
+                    {marvedge?.position || 'Full-Stack Developer Intern'}
                   </h3>
-                  <p className="text-sm text-[#9A9CA3] mt-1">
-                    {marvedge?.company || 'Marvedge'}
-                  </p>
+                  <div className="flex items-center justify-between gap-2 mt-1">
+                    <p className="text-sm text-[#9A9CA3]">
+                      {marvedge?.company || 'Marvedge'} • {marvedge?.location || 'Remote / India'}
+                    </p>
+                    <a
+                      href="https://marvedge.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#84AFE5] hover:underline"
+                    >
+                      <span>marvedge.com</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  </div>
                 </div>
                 <p className="text-sm leading-relaxed text-[#9A9CA3]">
                   {current.caption}
@@ -185,6 +196,66 @@ export default function WorkExperience() {
             </div>
           </div>
         </div>
+
+        {/* Full Marvedge Contributions Breakdown */}
+        {marvedge?.workAreas?.length > 0 && (
+          <div className="pt-8 border-t border-white/10 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#84AFE5]">
+                  Marvedge • {marvedge.startDate} – {marvedge.endDate}
+                </p>
+                <h3 className="font-serif text-2xl sm:text-3xl text-[#FFFFFF] mt-1">
+                  Individual &amp; Shared Engineering Contributions
+                </h3>
+              </div>
+              <a
+                href="https://marvedge.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-[#11141B] font-mono text-[11px] uppercase tracking-[0.16em] text-[#F4F4F2] hover:border-[#84AFE5] hover:text-[#84AFE5] transition-colors self-start"
+              >
+                <span>Visit marvedge.com</span>
+                <ExternalLink size={13} />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {marvedge.workAreas.map((area) => (
+                <div
+                  key={area.id}
+                  className="rounded-2xl border border-white/10 bg-[#11141B] p-5 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="font-serif text-xl text-[#FFFFFF]">{area.title}</h4>
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full font-mono text-[9px] uppercase tracking-[0.14em] shrink-0 ${
+                        area.ownership === 'Individual Contribution'
+                          ? 'bg-[#84AFE5]/15 text-[#84AFE5]'
+                          : 'bg-white/10 text-[#9A9CA3]'
+                      }`}
+                    >
+                      {area.ownership === 'Individual Contribution' ? 'Individual' : 'Shared'}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm leading-relaxed text-[#9A9CA3]">
+                    {area.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {area.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded-full border border-white/10 bg-[#07080C] font-mono text-[10px] text-[#F4F4F2]/80"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Lightbox Modal */}

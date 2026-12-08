@@ -2,10 +2,8 @@ import { useState } from 'react';
 import { ExternalLink, Code2 } from 'lucide-react';
 import { DETAILED_PROJECTS } from '../data/portfolioData';
 
-const CORE_IDS = ['devpilot', 'taskflow', 'vaani'];
-
 export default function FeaturedProjects() {
-  const coreProjects = CORE_IDS.map((id) => DETAILED_PROJECTS.find((p) => p.id === id)).filter(Boolean);
+  const coreProjects = DETAILED_PROJECTS;
   const [activeIdx, setActiveIdx] = useState(0);
 
   const project = coreProjects[activeIdx] || coreProjects[0];
@@ -59,13 +57,37 @@ export default function FeaturedProjects() {
 
               <div className="space-y-1.5">
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#84AFE5]">
-                  03. The result
+                  03. The result &amp; features
                 </h3>
                 <p className="text-sm sm:text-base leading-relaxed text-[#9A9CA3]">
-                  {project.highlights?.[0]} — {project.architecture}
+                  {project.architecture}
                 </p>
+                {project.highlights?.length > 0 && (
+                  <ul className="pt-2 space-y-1.5 text-xs sm:text-sm text-[#F4F4F2]/90">
+                    {project.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="text-[#84AFE5] mt-0.5">•</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
+
+            {/* Tech Stack */}
+            {project.stack?.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1 rounded-full border border-white/10 bg-[#07080C] font-mono text-[11px] text-[#F4F4F2]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            )}
 
             {/* Links */}
             <div className="flex flex-wrap items-center gap-4 pt-2">

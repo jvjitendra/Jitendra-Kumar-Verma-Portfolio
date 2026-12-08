@@ -1,9 +1,9 @@
 const ACHIEVEMENTS = [
-  { metric: '7.32 / 10', label: 'B.E. CSE CGPA • Chandigarh University' },
-  { metric: '71.81%', label: 'Diploma in CSE • AIET' },
-  { metric: '8.2 / 10', label: 'Class X • Bharat Singh Public School' },
+  { metric: '7.32 / 10', label: 'B.E. CSE (LEET) • Chandigarh University • 4 Semesters CR • Top 10 • Zero Backlogs' },
+  { metric: '71.81%', label: 'Diploma in CSE • AIET • 6 Semesters CR • Top 5' },
+  { metric: '8.2 / 10', label: 'Class X • Bharat Singh Public School • Gandhi House Captain & Head • Top 5' },
   { metric: 'Top 10', label: 'Hackathon & Technical Showcase Finalist' },
-  { metric: '4 Semesters CR', label: 'Class Representative Leadership' },
+  { metric: '10 Semesters CR', label: 'Class Representative Leadership (4 Sem B.E. + 6 Sem Diploma)' },
   { metric: '0 Backlogs', label: 'Consistent Academic Standing' },
 ];
 

@@ -11,6 +11,7 @@ import FeaturedProjects from './components/FeaturedProjects';
 import TechnicalSkills from './components/TechnicalSkills';
 import Journey from './components/Journey';
 import Recognition from './components/Recognition';
+import PersonalEditorial from './components/PersonalEditorial';
 import Footer from './components/Footer';
 import AssistantBot from './components/AssistantBot';
 
@@ -104,6 +105,9 @@ export function App() {
 
         {/* 07. RECOGNITION (#07080C) */}
         <Recognition />
+
+        {/* Protected Instagram / Personal Editorial */}
+        <PersonalEditorial />
       </main>
 
       {/* 08. CONTACT (#07080C) */}
