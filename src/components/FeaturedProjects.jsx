@@ -1,10 +1,23 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ExternalLink, Code2 } from 'lucide-react';
 import { DETAILED_PROJECTS } from '../data/portfolioData';
 
 export default function FeaturedProjects() {
   const coreProjects = DETAILED_PROJECTS;
   const [activeIdx, setActiveIdx] = useState(0);
+
+  useEffect(() => {
+    const handleSelectProject = (e) => {
+      const title = e.detail?.title;
+      if (!title) return;
+      const idx = coreProjects.findIndex((p) => p.title === title);
+      if (idx !== -1) {
+        setActiveIdx(idx);
+      }
+    };
+    window.addEventListener('select-core-project', handleSelectProject);
+    return () => window.removeEventListener('select-core-project', handleSelectProject);
+  }, [coreProjects]);
 
   const project = coreProjects[activeIdx] || coreProjects[0];
 

@@ -35,10 +35,10 @@ const CORE_STACK = [
 ];
 
 const FEATURED_LINKS = [
-  { label: 'DevPilot', href: '#projects' },
-  { label: 'TaskFlow', href: '#projects' },
-  { label: 'Vaani AI Workspace', href: '#projects' },
-  { label: 'AI-Driven ID Verification', href: '#projects' },
+  { label: 'DevPilot', title: 'DevPilot' },
+  { label: 'TaskFlow', title: 'TaskFlow' },
+  { label: 'Vaani AI Workspace', title: 'Vaani AI Workspace' },
+  { label: 'AI-Driven ID Verification', title: 'AI-Driven ID Verification & Card Synthesis' },
 ];
 
 export default function About() {
@@ -302,13 +302,21 @@ export default function About() {
               </div>
               <div className="flex flex-wrap gap-2 pt-2 border-t border-[#07080C]/10">
                 {FEATURED_LINKS.map((item) => (
-                  <a
+                  <button
+                    type="button"
                     key={item.label}
-                    href={item.href}
-                    className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#F4F4F2] text-[#080A0E] hover:bg-[#84AFE5]/25 transition-colors"
+                    onClick={() => {
+                      window.dispatchEvent(
+                        new CustomEvent('select-core-project', {
+                          detail: { title: item.title },
+                        })
+                      );
+                      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#F4F4F2] text-[#080A0E] hover:bg-[#84AFE5]/25 transition-colors cursor-pointer"
                   >
                     {item.label} →
-                  </a>
+                  </button>
                 ))}
               </div>
             </div>

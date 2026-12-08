@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -39,6 +39,45 @@ function CurvedTransition({ topColor, bottomColor }) {
 }
 
 export function App() {
+  const progressRef = useRef(null);
+  const cursorRef = useRef(null);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      if (!progressRef.current) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressRef.current.style.width = `${pct}%`;
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    return () => window.removeEventListener('scroll', updateProgress);
+  }, []);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
+
+    const handleMouseMove = (e) => {
+      if (!cursorRef.current) return;
+      cursorRef.current.style.transform = `translate3d(${e.clientX - 10}px, ${e.clientY - 10}px, 0)`;
+      cursorRef.current.style.opacity = '1';
+    };
+
+    const handleMouseLeave = () => {
+      if (!cursorRef.current) return;
+      cursorRef.current.style.opacity = '0';
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    document.addEventListener('mouseleave', handleMouseLeave);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, []);
+
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return undefined;
@@ -67,6 +106,26 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#07080C] text-[#F4F4F2] selection:bg-[#84AFE5]/25 selection:text-[#84AFE5]">
+      {/* Scroll progress bar */}
+      <div
+        ref={progressRef}
+        className="fixed top-0 left-0 z-50 h-[2px] w-0 bg-[#84AFE5] pointer-events-none"
+        aria-hidden="true"
+      />
+
+      {/* Subtle fine film grain overlay */}
+      <div
+        className="film-grain pointer-events-none fixed inset-0 z-40 opacity-[0.02]"
+        aria-hidden="true"
+      />
+
+      {/* Lightweight custom desktop cursor */}
+      <div
+        ref={cursorRef}
+        className="hidden lg:block pointer-events-none fixed top-0 left-0 z-50 w-5 h-5 rounded-full border border-[#84AFE5]/60 opacity-0 transition-opacity duration-200"
+        aria-hidden="true"
+      />
+
       <Navbar />
 
       <main>
