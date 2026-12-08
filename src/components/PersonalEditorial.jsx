@@ -63,12 +63,20 @@ export default function PersonalEditorial() {
         {/* Cinematic SL.DEVSPACE Spotlight */}
         <div className="rounded-3xl overflow-hidden bg-[#11141B] border border-white/[0.08] shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Large Featured Spotlight Photo */}
-            <div className="lg:col-span-7 relative h-[340px] sm:h-[440px] lg:h-[500px] bg-[#07080C] overflow-hidden">
+            {/* Large Featured Spotlight Photo (Uncropped + Ambient Blazer-Blue) */}
+            <div className="lg:col-span-7 relative h-[340px] sm:h-[440px] lg:h-[500px] bg-[#0A0F1A] overflow-hidden flex items-center justify-center">
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    'radial-gradient(circle at 50% 45%, rgba(132, 175, 229, 0.22), rgba(7, 8, 12, 0.92) 72%)',
+                }}
+                aria-hidden="true"
+              />
               <img
                 src={activeItem.src}
                 alt={activeItem.title}
-                className="w-full h-full object-cover object-top transition-all duration-500"
+                className="relative z-10 w-full h-full object-contain p-3 sm:p-5 transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#07080C]/80 via-transparent to-transparent pointer-events-none" />
 
@@ -118,7 +126,7 @@ export default function PersonalEditorial() {
               <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-slate-400">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#84AFE5] animate-pulse" />
-                  <span>SL.DEVSPACE // Field Log</span>
+                  <span>My Field Log • Beyond Code</span>
                 </div>
                 <a
                   href={PERSONAL_INFO.socials.instagram}
