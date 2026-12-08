@@ -131,34 +131,38 @@ export default function WorkExperience() {
               />
             </div>
 
-            {/* Verified Marvedge Internship Card */}
+            {/* Dynamic Active Screening Card */}
             <div className="lg:col-span-4 space-y-5">
               <div className="rounded-2xl border border-white/10 bg-[#11141B] p-6 space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#84AFE5]">
-                    {marvedge?.duration || 'Nov 2026 – Present'}
+                    {activeIndex === 0 ? (marvedge?.duration || 'Nov 2026 – Present') : current.subtitle}
                   </span>
                   <span className="px-2.5 py-1 rounded-full bg-[#84AFE5]/15 text-[#84AFE5] font-mono text-[10px] uppercase tracking-[0.14em]">
-                    Internship
+                    {activeIndex === 0 ? 'Internship' : 'Project'}
                   </span>
                 </div>
                 <div>
                   <h3 className="font-serif text-2xl text-[#FFFFFF]">
-                    {marvedge?.position || 'Full-Stack Developer Intern'}
+                    {activeIndex === 0 ? (marvedge?.position || 'Full-Stack Developer Intern') : current.title}
                   </h3>
                   <div className="flex items-center justify-between gap-2 mt-1">
                     <p className="text-sm text-[#9A9CA3]">
-                      {marvedge?.company || 'Marvedge'} • {marvedge?.location || 'Remote / India'}
+                      {activeIndex === 0
+                        ? `${marvedge?.company || 'Marvedge'} • ${marvedge?.location || 'Remote / India'}`
+                        : `Selected Work • 0${activeIndex + 1} / 0${SCREENING_REEL.length}`}
                     </p>
-                    <a
-                      href="https://marvedge.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#84AFE5] hover:underline"
-                    >
-                      <span>marvedge.com</span>
-                      <ExternalLink size={12} />
-                    </a>
+                    {activeIndex === 0 && (
+                      <a
+                        href="https://marvedge.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#84AFE5] hover:underline"
+                      >
+                        <span>marvedge.com</span>
+                        <ExternalLink size={12} />
+                      </a>
+                    )}
                   </div>
                 </div>
                 <p className="text-sm leading-relaxed text-[#9A9CA3]">
