@@ -8,12 +8,12 @@ const ACHIEVEMENTS = [
 ];
 
 const CERTIFICATIONS = [
-  { title: 'Full-Stack Web Development', issuer: 'Meta / Coursera', year: '2025' },
-  { title: 'Python & FastAPI Systems', issuer: 'DeepLearning.AI / Coursera', year: '2025' },
-  { title: 'Database Management & SQL', issuer: 'IBM / Coursera', year: '2024' },
-  { title: 'Cloud & DevOps Fundamentals', issuer: 'AWS Academy', year: '2024' },
-  { title: 'Data Analytics & Power BI', issuer: 'Microsoft', year: '2024' },
-  { title: 'Git & Collaborative Engineering', issuer: 'GitHub', year: '2023' },
+  { title: 'Cloud Computing (Elite)', issuer: 'NPTEL • IIT Kharagpur', year: 'Verified' },
+  { title: 'Foundation of Cloud IoT & Edge Machine Learning (Elite)', issuer: 'NPTEL • IIT Kanpur', year: 'Verified' },
+  { title: 'Internet of Things: Design Concepts and Use Cases', issuer: 'NITTTR Chandigarh • SWAYAM', year: 'Verified' },
+  { title: 'Databases & SQL for Data Science with Python (Honours)', issuer: 'Coursera', year: 'Verified' },
+  { title: 'Introduction to Databases', issuer: 'Meta • Coursera', year: 'Verified' },
+  { title: 'Programming for Everybody (Python)', issuer: 'University of Michigan • Coursera', year: 'Verified' },
 ];
 
 export default function Recognition() {
