@@ -7,13 +7,64 @@ const ACHIEVEMENTS = [
   { metric: '0 Backlogs', label: 'Consistent Academic Standing' },
 ];
 
+const ACADEMIC_CARDS = [
+  {
+    institution: 'Chandigarh University',
+    degree: 'B.E. Computer Science & Engineering (LEET)',
+    score: '7.32 / 10 CGPA',
+    highlights: ['4 Semesters Class Representative', 'Top 10 Academic Standing', 'Zero Backlogs'],
+  },
+  {
+    institution: 'AIET',
+    degree: 'Diploma in Computer Science & Engineering',
+    score: '71.81%',
+    highlights: ['6 Semesters Class Representative', 'Top 5 Merit Rank', 'Strong Core CS Foundation'],
+  },
+  {
+    institution: 'Bharat Singh Public School',
+    degree: 'Class X (Secondary)',
+    score: '8.2 / 10 CGPA',
+    highlights: ['Gandhi House Captain & Head', 'Top 5 Class Rank', 'Leadership & Discipline'],
+  },
+];
+
 const CERTIFICATIONS = [
-  { title: 'Cloud Computing (Elite)', issuer: 'NPTEL • IIT Kharagpur', year: 'Verified' },
-  { title: 'Foundation of Cloud IoT & Edge Machine Learning (Elite)', issuer: 'NPTEL • IIT Kanpur', year: 'Verified' },
-  { title: 'Internet of Things: Design Concepts and Use Cases', issuer: 'NITTTR Chandigarh • SWAYAM', year: 'Verified' },
-  { title: 'Databases & SQL for Data Science with Python (Honours)', issuer: 'Coursera', year: 'Verified' },
-  { title: 'Introduction to Databases', issuer: 'Meta • Coursera', year: 'Verified' },
-  { title: 'Programming for Everybody (Python)', issuer: 'University of Michigan • Coursera', year: 'Verified' },
+  {
+    title: 'Cloud Computing (Elite)',
+    issuer: 'NPTEL • IIT Kharagpur',
+    year: 'Verified',
+    description: 'Distributed cloud architectures, virtualization, resource management, and cloud security models.',
+  },
+  {
+    title: 'Foundation of Cloud IoT & Edge Machine Learning (Elite)',
+    issuer: 'NPTEL • IIT Kanpur',
+    year: 'Verified',
+    description: 'Edge computing pipelines, IoT telemetry, and deploying lightweight ML models on constrained devices.',
+  },
+  {
+    title: 'Internet of Things: Design Concepts and Use Cases',
+    issuer: 'NITTTR Chandigarh • SWAYAM',
+    year: 'Verified',
+    description: 'Sensor networks, embedded protocols, and end-to-end IoT system design for real-world automation.',
+  },
+  {
+    title: 'Databases & SQL for Data Science with Python (Honours)',
+    issuer: 'Coursera',
+    year: 'Verified',
+    description: 'Relational schema design, complex SQL queries, joins, and Python database integration for analytics.',
+  },
+  {
+    title: 'Introduction to Databases',
+    issuer: 'Meta • Coursera',
+    year: 'Verified',
+    description: 'Database normalization, CRUD operations, indexing, and structured data modeling.',
+  },
+  {
+    title: 'Programming for Everybody (Python)',
+    issuer: 'University of Michigan • Coursera',
+    year: 'Verified',
+    description: 'Core Python programming fundamentals, control flow, functions, and data structures.',
+  },
 ];
 
 export default function Recognition() {
@@ -34,8 +85,8 @@ export default function Recognition() {
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left: Huge Serif Achievement Numbers */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8">
+          {/* Left: 6 Achievement Metric Cards */}
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {ACHIEVEMENTS.map((item) => (
               <div
                 key={item.metric}
@@ -51,15 +102,15 @@ export default function Recognition() {
             ))}
           </div>
 
-          {/* Right: 6-Row Certification Register */}
+          {/* Right: 6-Row Certification Register with Descriptions */}
           <div className="lg:col-span-6 divide-y divide-white/10 border-t border-b border-white/10">
             {CERTIFICATIONS.map((cert, idx) => (
               <div
                 key={cert.title}
-                className="py-5 flex items-center justify-between gap-4 group"
+                className="py-5 flex items-start justify-between gap-4 group"
               >
                 <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-[11px] text-[#84AFE5]">
+                  <span className="font-mono text-[11px] text-[#84AFE5] shrink-0">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <div>
@@ -69,11 +120,47 @@ export default function Recognition() {
                     <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A9CA3] mt-0.5">
                       {cert.issuer}
                     </div>
+                    <p className="text-xs sm:text-sm text-[#9A9CA3]/90 mt-1.5 leading-relaxed">
+                      {cert.description}
+                    </p>
                   </div>
                 </div>
-                <span className="font-mono text-xs text-[#9A9CA3] shrink-0">
+                <span className="font-mono text-xs text-[#84AFE5] shrink-0 pt-1">
                   {cert.year}
                 </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 3 Detailed Academic Achievement Cards */}
+        <div className="pt-4">
+          <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#84AFE5] mb-6">
+            Academic Milestones
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {ACADEMIC_CARDS.map((card) => (
+              <div
+                key={card.institution}
+                className="p-6 rounded-2xl border border-white/10 bg-[#11141B] flex flex-col justify-between space-y-4 hover:border-[#84AFE5]/40 transition-colors"
+              >
+                <div className="space-y-1.5">
+                  <div className="font-mono text-xs uppercase tracking-[0.16em] text-[#84AFE5]">
+                    {card.score}
+                  </div>
+                  <h4 className="font-serif text-2xl text-[#FFFFFF]">
+                    {card.institution}
+                  </h4>
+                  <p className="text-sm text-[#9A9CA3]">{card.degree}</p>
+                </div>
+                <ul className="space-y-1.5 pt-3 border-t border-white/10 text-xs text-[#F4F4F2]/85">
+                  {card.highlights.map((hl) => (
+                    <li key={hl} className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#84AFE5] shrink-0" />
+                      <span>{hl}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>

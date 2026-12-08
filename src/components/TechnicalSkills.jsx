@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { SKILL_GROUPS } from '../data/portfolioData';
 import TechLogo from './TechIcons';
 
 const ALL_SKILLS = SKILL_GROUPS.flatMap((group) => group.items || group.skills || []).filter(Boolean);
+const CATEGORIES = ['All', ...SKILL_GROUPS.map((group) => group.category)];
 
 const TONES = [
   { bg: '#07080C', text: '#FFFFFF', border: 'transparent' },
@@ -14,6 +15,13 @@ export default function TechnicalSkills() {
   const containerRef = useRef(null);
   const ballRefs = useRef([]);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const displayedSkills = useMemo(() => {
+    if (activeCategory === 'All') return ALL_SKILLS;
+    const group = SKILL_GROUPS.find((g) => g.category === activeCategory);
+    return group ? (group.items || group.skills || []).filter(Boolean) : ALL_SKILLS;
+  }, [activeCategory]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,12 +31,14 @@ export default function TechnicalSkills() {
     const container = containerRef.current;
     if (!container) return undefined;
 
+    ballRefs.current = ballRefs.current.slice(0, displayedSkills.length);
+
     let width = container.clientWidth;
     let height = container.clientHeight;
     let isVisible = false;
     let rafId = 0;
 
-    const balls = ALL_SKILLS.map((label, i) => {
+    const balls = displayedSkills.map((label, i) => {
       const r = Math.max(36, Math.min(54, 28 + label.length * 1.9));
       const cols = Math.max(3, Math.floor(width / 120));
       const col = i % cols;
@@ -213,7 +223,7 @@ export default function TechnicalSkills() {
       window.removeEventListener('pointerup', onPointerUp);
       container.removeEventListener('pointerleave', onPointerLeave);
     };
-  }, []);
+  }, [displayedSkills]);
 
   return (
     <section
@@ -236,13 +246,34 @@ export default function TechnicalSkills() {
           </p>
         </div>
 
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap gap-2">
+          {CATEGORIES.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setActiveCategory(category)}
+                className={`px-4 py-1.5 rounded-full font-mono text-xs transition-all border ${
+                  isActive
+                    ? 'bg-[#07080C] text-[#FFFFFF] border-[#07080C] shadow-sm'
+                    : 'bg-[#F4F4F2] text-[#0A0B0F]/75 border-black/10 hover:border-[#84AFE5] hover:text-[#0A0B0F]'
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+
         {reducedMotion ? (
           <div className="flex flex-wrap gap-3 pt-4">
-            {ALL_SKILLS.map((skill, idx) => {
+            {displayedSkills.map((skill, idx) => {
               const tone = TONES[idx % TONES.length];
               return (
                 <span
-                  key={skill}
+                  key={`${activeCategory}-${skill}`}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-mono text-xs"
                   style={{
                     backgroundColor: tone.bg,
@@ -261,12 +292,12 @@ export default function TechnicalSkills() {
             ref={containerRef}
             className="relative w-full h-[520px] sm:h-[560px] rounded-3xl border border-black/10 bg-[#F4F4F2]/60 overflow-hidden select-none touch-none cursor-grab active:cursor-grabbing"
           >
-            {ALL_SKILLS.map((skill, idx) => {
+            {displayedSkills.map((skill, idx) => {
               const tone = TONES[idx % TONES.length];
               const size = Math.max(72, Math.min(108, (28 + skill.length * 1.9) * 2));
               return (
                 <div
-                  key={skill}
+                  key={`${activeCategory}-${skill}`}
                   ref={(el) => {
                     ballRefs.current[idx] = el;
                   }}
