@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const DURATION_MS = 500;
+const DURATION_MS = 7000;
 
 const EXCLUDED_SELECTOR =
   'svg, canvas, script, style, noscript, textarea, input, select, option, [data-no-char-roll], .sr-only';
@@ -11,55 +11,22 @@ function getCharSequence(target) {
   const cached = sequenceCache.get(target);
   if (cached) return cached;
 
-  if (target === 'A') {
-    const seq = ['A'];
-    sequenceCache.set(target, seq);
-    return seq;
-  }
-
   const code = target.charCodeAt(0);
   let seq;
 
   if (code >= 65 && code <= 90) {
-    // Uppercase A-Z: smooth 5-step interpolation from 'A' (65) to target
     const span = code - 65;
-    if (span <= 5) {
-      seq = [];
-      for (let c = 65; c <= code; c++) seq.push(String.fromCharCode(c));
-    } else {
-      seq = [
-        'A',
-        String.fromCharCode(65 + Math.round(span * 0.25)),
-        String.fromCharCode(65 + Math.round(span * 0.5)),
-        String.fromCharCode(65 + Math.round(span * 0.75)),
-        String.fromCharCode(code - 1),
-        target,
-      ];
-    }
+    seq =
+      span <= 3
+        ? ['•', 'A', target]
+        : ['•', 'A', String.fromCharCode(65 + Math.round(span * 0.5)), target];
   } else if (code >= 97 && code <= 122) {
-    // Lowercase a-z: smooth 6-step ramp from 'A' -> uppercase/lowercase bridge -> target
     const span = code - 97;
-    seq = [
-      'A',
-      'M',
-      'a',
-      String.fromCharCode(97 + Math.round(span * 0.45)),
-      String.fromCharCode(97 + Math.round(span * 0.8)),
-      target,
-    ];
+    seq = ['•', 'A', String.fromCharCode(97 + Math.round(span * 0.45)), target];
   } else if (code >= 48 && code <= 57) {
-    // Digits 0-9: smooth 5-step ramp from 'A' -> '0' -> target
-    const span = code - 48;
-    seq = [
-      'A',
-      'M',
-      '0',
-      String.fromCharCode(48 + Math.round(span * 0.5)),
-      target,
-    ];
+    seq = ['•', 'A', '0', target];
   } else {
-    // Punctuation / symbols / Unicode: smooth 5-step ramp
-    seq = ['A', 'H', 'O', 'V', target];
+    seq = ['•', 'A', target];
   }
 
   sequenceCache.set(target, seq);
@@ -108,59 +75,98 @@ export default function UniversalCharIntro() {
         },
       });
 
+      let totalChars = 0;
       let current;
       while ((current = walker.nextNode())) {
         const original = current.nodeValue;
+        const charIndices = new Int32Array(original.length);
         const sequences = new Array(original.length);
+        let firstNonSpaceIdx = -1;
+
         for (let j = 0; j < original.length; j++) {
           const ch = original[j];
-          sequences[j] = /\s/.test(ch) ? null : getCharSequence(ch);
+          if (/\s/.test(ch)) {
+            charIndices[j] = -1;
+            sequences[j] = null;
+          } else {
+            if (firstNonSpaceIdx === -1) firstNonSpaceIdx = j;
+            charIndices[j] = totalChars++;
+            sequences[j] = getCharSequence(ch);
+          }
         }
-        entries.push({
-          node: current,
-          original,
-          sequences,
-          lastRendered: original,
-        });
+
+        if (firstNonSpaceIdx !== -1) {
+          entries.push({
+            node: current,
+            original,
+            charIndices,
+            sequences,
+            firstNonSpaceIdx,
+            lastRendered: original,
+            done: false,
+          });
+        }
       }
 
-      if (entries.length === 0) {
+      if (entries.length === 0 || totalChars === 0) {
         return undefined;
       }
 
+      // Dynamic per-character window so all text finishes smoothly at 7.000s
+      const charWindow = Math.min(0.08, Math.max(0.012, 4.5 / totalChars));
+      const travelSpan = 1 - charWindow;
       const startTime = performance.now();
 
       const tick = (now) => {
         try {
           const elapsed = now - startTime;
-          const linearProgress = Math.min(1, Math.max(0, elapsed / DURATION_MS));
+          const globalT = Math.min(1, Math.max(0, elapsed / DURATION_MS));
 
-          if (linearProgress >= 1) {
+          if (globalT >= 1) {
             restoreAll();
             return;
           }
 
-          const easedProgress = easeOutCubic(linearProgress);
-
           for (let i = 0; i < entries.length; i++) {
             const entry = entries[i];
-            const { node, original, sequences } = entry;
-            if (!node.isConnected) continue;
+            if (entry.done || !entry.node.isConnected) continue;
 
+            const { node, original, charIndices, sequences, firstNonSpaceIdx } = entry;
             let out = '';
+            let allDone = true;
+
             for (let j = 0; j < original.length; j++) {
-              const seq = sequences[j];
-              if (seq === null) {
+              const idx = charIndices[j];
+              if (idx === -1) {
+                out += original[j];
+                continue;
+              }
+
+              const startT = (idx / totalChars) * travelSpan;
+              const localT = (globalT - startT) / charWindow;
+
+              if (localT <= 0) {
+                allDone = false;
+                // Show tiny dot at the starting position of an upcoming text block,
+                // while reserving space for remaining characters
+                out += j === firstNonSpaceIdx ? '•' : '\u00A0';
+              } else if (localT >= 1) {
                 out += original[j];
               } else {
-                const idx = Math.min(seq.length - 1, Math.floor(easedProgress * seq.length));
-                out += seq[idx];
+                allDone = false;
+                const seq = sequences[j];
+                const eased = easeOutCubic(localT);
+                const seqIdx = Math.min(seq.length - 1, Math.floor(eased * seq.length));
+                out += seq[seqIdx];
               }
             }
 
             if (entry.lastRendered !== out) {
               entry.lastRendered = out;
               node.nodeValue = out;
+            }
+            if (allDone) {
+              entry.done = true;
             }
           }
 
