@@ -1,45 +1,73 @@
 import { useEffect } from 'react';
 
-const DURATION_MS = 1500;
+const DURATION_MS = 500;
 
 const EXCLUDED_SELECTOR =
   'svg, canvas, script, style, noscript, textarea, input, select, option, [data-no-char-roll], .sr-only';
 
-function buildCharSequence(target) {
-  if (target === 'A') return ['A'];
+const sequenceCache = new Map();
+
+function getCharSequence(target) {
+  const cached = sequenceCache.get(target);
+  if (cached) return cached;
+
+  if (target === 'A') {
+    const seq = ['A'];
+    sequenceCache.set(target, seq);
+    return seq;
+  }
+
   const code = target.charCodeAt(0);
+  let seq;
 
-  // Uppercase A-Z
   if (code >= 65 && code <= 90) {
-    const seq = [];
-    for (let c = 65; c <= code; c++) seq.push(String.fromCharCode(c));
-    return seq;
+    // Uppercase A-Z: smooth 5-step interpolation from 'A' (65) to target
+    const span = code - 65;
+    if (span <= 5) {
+      seq = [];
+      for (let c = 65; c <= code; c++) seq.push(String.fromCharCode(c));
+    } else {
+      seq = [
+        'A',
+        String.fromCharCode(65 + Math.round(span * 0.25)),
+        String.fromCharCode(65 + Math.round(span * 0.5)),
+        String.fromCharCode(65 + Math.round(span * 0.75)),
+        String.fromCharCode(code - 1),
+        target,
+      ];
+    }
+  } else if (code >= 97 && code <= 122) {
+    // Lowercase a-z: smooth 6-step ramp from 'A' -> uppercase/lowercase bridge -> target
+    const span = code - 97;
+    seq = [
+      'A',
+      'M',
+      'a',
+      String.fromCharCode(97 + Math.round(span * 0.45)),
+      String.fromCharCode(97 + Math.round(span * 0.8)),
+      target,
+    ];
+  } else if (code >= 48 && code <= 57) {
+    // Digits 0-9: smooth 5-step ramp from 'A' -> '0' -> target
+    const span = code - 48;
+    seq = [
+      'A',
+      'M',
+      '0',
+      String.fromCharCode(48 + Math.round(span * 0.5)),
+      target,
+    ];
+  } else {
+    // Punctuation / symbols / Unicode: smooth 5-step ramp
+    seq = ['A', 'H', 'O', 'V', target];
   }
 
-  // Lowercase a-z: A -> ... -> Z -> a -> ... -> target
-  if (code >= 97 && code <= 122) {
-    const seq = ['A', 'F', 'L', 'R', 'Z'];
-    for (let c = 97; c <= code; c++) seq.push(String.fromCharCode(c));
-    return seq;
-  }
-
-  // Digits 0-9: A -> ... -> 0 -> ... -> target
-  if (code >= 48 && code <= 57) {
-    const seq = ['A', 'M', 'Z'];
-    for (let c = 48; c <= code; c++) seq.push(String.fromCharCode(c));
-    return seq;
-  }
-
-  // Punctuation / symbols / other: A -> deterministic ramp -> target
-  return ['A', 'K', 'Z', '#', '&', '*', target];
+  sequenceCache.set(target, seq);
+  return seq;
 }
 
-function getRolledChar(target, progress) {
-  if (progress <= 0) return 'A';
-  if (progress >= 1) return target;
-  const seq = buildCharSequence(target);
-  const idx = Math.min(seq.length - 1, Math.floor(progress * seq.length));
-  return seq[idx];
+function easeOutCubic(t) {
+  return 1 - Math.pow(1 - t, 3);
 }
 
 export default function UniversalCharIntro() {
@@ -82,9 +110,17 @@ export default function UniversalCharIntro() {
 
       let current;
       while ((current = walker.nextNode())) {
+        const original = current.nodeValue;
+        const sequences = new Array(original.length);
+        for (let j = 0; j < original.length; j++) {
+          const ch = original[j];
+          sequences[j] = /\s/.test(ch) ? null : getCharSequence(ch);
+        }
         entries.push({
           node: current,
-          original: current.nodeValue,
+          original,
+          sequences,
+          lastRendered: original,
         });
       }
 
@@ -97,27 +133,33 @@ export default function UniversalCharIntro() {
       const tick = (now) => {
         try {
           const elapsed = now - startTime;
-          const progress = Math.min(1, Math.max(0, elapsed / DURATION_MS));
+          const linearProgress = Math.min(1, Math.max(0, elapsed / DURATION_MS));
 
-          if (progress >= 1) {
+          if (linearProgress >= 1) {
             restoreAll();
             return;
           }
 
+          const easedProgress = easeOutCubic(linearProgress);
+
           for (let i = 0; i < entries.length; i++) {
-            const { node, original } = entries[i];
+            const entry = entries[i];
+            const { node, original, sequences } = entry;
             if (!node.isConnected) continue;
 
             let out = '';
             for (let j = 0; j < original.length; j++) {
-              const ch = original[j];
-              if (/\s/.test(ch)) {
-                out += ch;
+              const seq = sequences[j];
+              if (seq === null) {
+                out += original[j];
               } else {
-                out += getRolledChar(ch, progress);
+                const idx = Math.min(seq.length - 1, Math.floor(easedProgress * seq.length));
+                out += seq[idx];
               }
             }
-            if (node.nodeValue !== out) {
+
+            if (entry.lastRendered !== out) {
+              entry.lastRendered = out;
               node.nodeValue = out;
             }
           }
@@ -128,7 +170,6 @@ export default function UniversalCharIntro() {
         }
       };
 
-      // Set initial 'A' frame immediately
       tick(startTime);
 
       return () => {
