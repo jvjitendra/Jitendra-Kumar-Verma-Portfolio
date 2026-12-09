@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const DURATION_MS = 3000;
+const DURATION_MS = 15000;
 
 const EXCLUDED_SELECTOR =
   'svg, canvas, script, style, noscript, textarea, input, select, option, [data-no-char-roll], .sr-only';
