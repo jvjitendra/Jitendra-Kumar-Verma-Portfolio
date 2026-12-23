@@ -75,6 +75,16 @@ RESUME_DATA = {
     },
     "projects": [
         {
+            "title": "Vaani AI Workspace — Multi-Modal Thought Canvas & Conversational Intelligence",
+            "liveUrl": "https://vaani-ai-workspace-frontend.vercel.app/",
+            "githubUrl": "https://github.com/jvjitendra/vaani-ai-workspace",
+            "stack": "React, JavaScript, Tailwind CSS, Web Audio API, Gemini API, Vite",
+            "bullets": [
+                "Created a responsive AI workspace featuring dynamic prompt orchestration modes (Plan, Learn, Build, Research).",
+                "Implemented real-time voice input capture via Web Audio API and streaming token rendering for low-latency interaction.",
+            ],
+        },
+        {
             "title": "DevPilot — Deterministic AI Developer Workspace & Verification Engine",
             "liveUrl": "https://dev-pilot-ten.vercel.app",
             "githubUrl": "https://github.com/jvjitendra/DevPilot",
@@ -93,16 +103,6 @@ RESUME_DATA = {
             "bullets": [
                 "Developed a decoupled full-stack task management platform with server-side password hashing and stateless JWT authentication.",
                 "Designed relational PostgreSQL schemas for priority lanes, status transitions, and optimistic UI updates.",
-            ],
-        },
-        {
-            "title": "Vaani AI Workspace — Multi-Modal Thought Canvas & Conversational Intelligence",
-            "liveUrl": "https://vaani-ai-workspace-frontend.vercel.app/",
-            "githubUrl": "https://github.com/jvjitendra/vaani-ai-workspace",
-            "stack": "React, JavaScript, Tailwind CSS, Web Audio API, Gemini API, Vite",
-            "bullets": [
-                "Created a responsive AI workspace featuring dynamic prompt orchestration modes (Plan, Learn, Build, Research).",
-                "Implemented real-time voice input capture via Web Audio API and streaming token rendering for low-latency interaction.",
             ],
         },
         {
